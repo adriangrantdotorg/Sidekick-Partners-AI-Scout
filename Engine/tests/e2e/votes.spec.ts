@@ -1,4 +1,4 @@
-// Every vote on the site reads down on the left, up on the right (user, 11-04-26: "Flip these buttons throughout the
+// Every vote on the site reads down on the left, up on the right ("Flip these buttons throughout the
 // site so that upvoting is on the right and downvoting is on the left"); a vote stacked in a narrow column keeps up on
 // top. One component draws them all (Vote in src/components/cards.tsx); this checks every page that shows one, and a
 // phone width, where cards stack.

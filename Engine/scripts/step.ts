@@ -228,7 +228,7 @@ function render(){
   if (box.children.length !== jr.length){ box.innerHTML = jr.map(function(){ return '<div class="pg-row todo"><span class="mk"></span><span class="k"></span><span class="n"></span><span class="t"></span></div>'; }).join(""); }
   for (var q=0;q<jr.length;q++){ var x = jr[q], el = box.children[q], c2 = "pg-row " + x.state; if (el.className !== c2) el.className = c2;
     set(el.children[0], x.mark); set(el.children[2], x.name); set(el.children[3], x.time); }
-  /* the address shows only with the Open Scout button, once the launch is done (user, 10-14-26): before that it is not a site yet */
+  /* the address shows only with the Open Scout button, once the launch is done: before that it is not a site yet */
   var card = document.getElementById("doneCard"), btn = document.getElementById("openBtn");
   var ready = !!(p.done && p.liveUrl);
   if (card.hidden === ready) card.hidden = !ready;

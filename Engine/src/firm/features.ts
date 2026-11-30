@@ -26,7 +26,7 @@ export const NEEDS: Partial<Record<FeatureKey, FeatureKey>> = { culture: "creato
 /** Features built but not finished: what each still lacks, read by whoever turns one on. A firm that turns one on fails
  *  tests/unit/firm.test.ts with this note, so the gap is seen at the moment of activation, never found after a launch. */
 export const INCOMPLETE: Partial<Record<FeatureKey, string>> = {
-  // user, 11-03-26: "remove the decking screen feature for the sidekick scout and mark the feature as incomplete …
+  // "remove the decking screen feature for the sidekick scout and mark the feature as incomplete …
   // (lacks the rigorous 'smell test' VCs need)"
   deckScreen:
     "Deck Screen is incomplete: it lacks the rigorous smell test VCs need (11-03-26). Before turning it on: " +

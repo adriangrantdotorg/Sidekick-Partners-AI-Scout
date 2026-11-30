@@ -54,7 +54,7 @@ const exampleFirm: FirmProfile = {
   // Unit Economics, Likely Acquirers and Deck Screen need the firm's own lines, buyers and deck questions: turn each
   // on once its data is filled in. Start Here and Copy as Markdown need nothing of the firm's.
   // The Deck Screen is incomplete (INCOMPLETE in Engine/src/firm/features.ts): it stays off until it is finished.
-  // Settings' Change Log and Phase II follow Sidekick's call (user, 11-03-26): off.
+  // Settings' Change Log and Phase II follow Sidekick's call: off.
   features: { firmPosts: false, creatorFeeds: false, culture: false, sponsorRadar: false, rollUpTag: false, unitEconomics: false, likelyAcquirers: false, deckScreen: false, deckBenchmarks: false, startHere: true, copyMarkdown: true, changeLog: false, phaseTwoSettings: false, slack: false },
   // Every moving part Engine draws (Engine/src/firm/effects.ts). Show each one to user moving in this firm's look on
   // a design page, then answer it: Engine's (`seen`: that page), the firm's own, or off with why. The launch stops while

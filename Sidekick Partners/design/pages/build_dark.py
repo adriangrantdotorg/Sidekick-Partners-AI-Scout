@@ -1,5 +1,5 @@
-"""Sidekick's dark mode, round 1 (user, 11-03-26: "add a dark mode to the app. the current setting is designated its
-light mode"). Three dark looks, each drawn on the REAL Today and company pages of the made-up local Scout: the page
+"""Sidekick's dark mode, round 1 (a dark mode for the app; the current look becomes its
+light mode). Three dark looks, each drawn on the REAL Today and company pages of the made-up local Scout: the page
 the site serves, with its scripts but not the line that picks the look, the option's dark block added after the site's own
 CSS, html[data-theme="dark"]. The emerald floor, its motion, the logo and the brass call to action stay; the cream
 cards turn dark. The block of the pick is what ships in brand/theme.css.
@@ -7,7 +7,7 @@ cards turn dark. The block of the pick is what ships in brand/theme.css.
     (cd Engine && SCOUT_PGLITE=.local-db/sidekick-fixture.tar.gz NEXT_PUBLIC_SCOUT_FIRM=sidekick-partners npx next start -p 4701) &
     python3 "Sidekick Partners/design/pages/build_dark.py"
 
-The pages load the site's CSS and pictures from http://localhost:4701, so that server runs while user looks.
+The pages load the site's CSS and pictures from http://localhost:4701, so that server must keep running while you review them.
 """
 import json
 import pathlib
@@ -35,7 +35,7 @@ OPTIONS = [
                text3="#b3ad9f", heading="#fff8e8", link="#e2c27e", gold="#e2c27e", green="#30e1ae", amber="#f0c36b", field="#111415",
                chip="#262b2c", chipText="#e2c27e", track="#363c3d", glow="rgba(201,164,92,.22)")},
     {"id": "C", "name": "Midnight Teal", "tag": "Stretch",
-     "desc": "Deep blue-teal cards with a mint edge light, cool words, mint links: further from the cream look, closer to your dark picks elsewhere.",
+     "desc": "Deep blue-teal cards with a mint edge light, cool words, mint links: further from the cream look.",
      "p": dict(card="#0f1d2b", surface="#142638", elevated="#1a3046", border="rgba(48,225,174,.36)", text="#e6eef2", text2="#c6d3da",
                text3="#a2b3bd", heading="#ffffff", link="#30e1ae", gold="#d8b66c", green="#30e1ae", amber="#f0c36b", field="#0b1622",
                chip="#1a3046", chipText="#9fe9d2", track="#26425c", glow="rgba(48,225,174,.42)")},
@@ -55,9 +55,8 @@ def dark_css(p):
   color-scheme:dark;
 }}
 /* no box-shadow here: Light joins a page's title, description and filters into one card by turning their own frames
-   off (brand/theme.css), and a frame set here put one back on every part (11-03-26: "broken designs - too many boxes") */
-/* the search boxes white, with dark words, so they stand out on dark cards (user, 11-03-26: "make the highlight area
-   in the screenshot white so it's easier to see") */
+   off (brand/theme.css), and a frame set here put one back on every part (it read as too many boxes) */
+/* the search boxes white, with dark words, so they stand out on dark cards */
 {d} :is(.fsearch, .filters .fsearch, .pgh .fsearch, .tabadd .fsearch) {{ background:#ffffff; border-color:#ffffff; }}
 {d} .fsearch input {{ color:#1d2622; }}
 {d} .fsearch input::placeholder {{ color:#5d6670; }}

@@ -1,5 +1,5 @@
-"""Sidekick's dark mode, round 3 (user, 11-03-26, on round 2's Slate Blue Today: "Show me another variation of a dark
-background that is similar to this, but closer to black or dark gray ... Show me two variations"). Slate Blue's cool
+"""Sidekick's dark mode, round 3 (after round 2's Slate Blue Today: two looks like it, but
+closer to black or dark gray). Slate Blue's cool
 words, mint links and light-brass money, on darker cards; drawn on Today, Filings and Tracking, where round 2 showed
 "too many boxes" (build_dark.py's dark block no longer frames each part of a page's header).
 

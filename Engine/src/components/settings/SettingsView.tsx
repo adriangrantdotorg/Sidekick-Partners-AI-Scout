@@ -581,7 +581,7 @@ function useShared(initial: Record<string, unknown>, refresh: () => void) {
   async function save() {
     setBusy(true);
     const prev = base;
-    // ⌘Z puts a save back: each setting it changed, newest first, then the panel as it was (user, 11-03-26: no Change Log for Sidekick)
+    // ⌘Z puts a save back: each setting it changed, newest first, then the panel as it was
     const r = await ui.undoable("Save", postJSON<{ logIds: number[] }>("/api/settings", { changes: Object.fromEntries(changed.map((k) => [k, draft[k]])) }), async (r) => {
       for (const id of [...(r.data?.logIds || [])].reverse()) await postJSON("/api/undo", { id });
       setBase(prev);
@@ -704,7 +704,7 @@ function ThesisPane({ data, refresh }: { data: Data; refresh: () => void }) {
 
 // the podcast feeds go with the creator feeds, the firm's own posts with its posts (switches: creatorFeeds, firmPosts)
 const SOURCE_NAMES = ["sec-index", "sec-latest-D", "sec-latest-C", "sec-search", "hn", "yc", "producthunt", "appstore", "google-news", "google-news-links", "google-trends", "youtube", ...(on("creatorFeeds") ? ["podcasts"] : []), ...(on("firmPosts") ? [`${firmSlug}-medium`, "fourth-quarter"] : []), "github", "gdelt"];
-/** The sources with their own switch: listed first in Health (user, 11-04-26). */
+/** The sources with their own switch: listed first in Health. */
 const CAN_SWITCH = /^(youtube|podcasts|google-news|hn|yc|producthunt|appstore)$/;
 const siteName = (h: string) => h.replace(/^www\./, "");
 function Sources({ data, refresh }: { data: Data; refresh: () => void }) {

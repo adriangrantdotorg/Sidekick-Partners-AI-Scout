@@ -1,7 +1,7 @@
-"""The Trends page, round 1 (user, 11-04-26, note `Throwaway/Vercel feedback.md`): "each trend on this page is too
-dense, and cramped. Show me four variations that are less dense".
+"""The Trends page: four variations of a less dense trend list, for when each trend on the page
+reads as too dense and cramped.
 
-Each option is the LIVE Trends page in the Dark look he reviewed it in (its header, ticker, title, filters and footer;
+Each option is the LIVE Trends page in the Dark look (its header, ticker, title, filters and footer;
 scripts left out) with only the trend list redrawn, from the four live trends. Today each trend stacks five rows: the
 headline, a chip line, a sentence that names the outlets, a row of "News" chips naming them again, and a bar of five
 controls (Track, Find Startups in This Trend, Timeline, the Real-time lock, votes).
@@ -20,7 +20,7 @@ build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build)
 
 HERE = pathlib.Path(__file__).parent
-SITE = "https://sidekick..org"
+SITE = "https://sidekick.example.com"
 LEDE = "Ideas that two or more independent sources raised this week, each in one of Sidekick's industries."
 
 
@@ -226,9 +226,9 @@ def main():
     shell = re.sub(r"<script\b[^>]*>.*?</script>", "", shell, flags=re.S)
     shell = re.sub(r'<link[^>]+rel="(?:preload|modulepreload)"[^>]*>', "", shell)
     shell = re.sub(r'(href|src)="/(?!/)', rf'\1="{SITE}/', shell)
-    # the shorter description (user, 11-04-26, round 2: "Make this more concise and easier to understand"), also on the site
+    # the shorter, easier-to-read description, also on the site
     shell = re.sub(r'(<p class="ph-lede">).*?(</p>)', lambda m: m.group(1) + LEDE + m.group(2), shell, count=1, flags=re.S)
-    # the Dark look, the one he reviewed the live page in (11-04-26 screenshot)
+    # the Dark look
     shell = re.sub(r"<html\b", '<html data-theme="dark"', shell, count=1) if "data-theme" not in shell[:400] else re.sub(r'(<html\b[^>]*?)data-theme="[^"]*"', r'\1data-theme="dark"', shell, count=1)
     ts = trends(shell)
     manifest = {"project": "VC Scout", "subject": "Sidekick Trends: a less dense trend", "surface": "layout", "claude_rec": "A",

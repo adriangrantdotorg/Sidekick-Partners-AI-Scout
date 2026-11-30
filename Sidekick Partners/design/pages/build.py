@@ -113,8 +113,8 @@ def mono(name, big=False):
 
 
 def footer():
-    return ('<footer class="foot"><div class="in"><span>Sidekick Partners AI Scout · An independent prototype by '
-            'the user. Not affiliated with or endorsed by Sidekick Partners.</span>'
+    return ('<footer class="foot"><div class="in"><span>Sidekick Partners AI Scout · An independent prototype. '
+            'Not affiliated with or endorsed by Sidekick Partners.</span>'
             f'<span>Design sample: startups are made up; every made-up number says {SAMPLE}</span></div></footer>')
 
 
@@ -155,8 +155,7 @@ fit Sidekick's thesis. Today's three best picks: <b>Chairside</b>, <b>Cartwise</
     return page(look, "Today", body)
 
 
-# The deck drop area's words, everywhere it appears (user, 10-31-26: "replace with: We'll crunch the numbers to see
-# how they align. No data is saved on our servers.").
+# The deck drop area's words, everywhere it appears.
 DROP_COPY = ('<span>We\'ll crunch the numbers to see how they align.</span>'
              '<span class="notsaved">No data is saved on our servers.</span>')
 
@@ -237,8 +236,8 @@ brands don't reach, already on Sephora's shelves.</p>
     return page(look, "Pipeline", body)
 
 
-# Copy as Markdown (user, 10-31-26: "on hover of a section, that sections text can be copied in markdown format. the
-# tooltip should state that as well"). One button per content section, written here as static HTML; copy-markdown.js
+# Copy as Markdown: when you hover over a section, its text can be copied as Markdown, and the tooltip
+# says so. One button per content section, written here as static HTML; copy-markdown.js
 # gives it behavior. Sections with nothing worth copying (a drop area, a loading state) carry "nocopy" or "drop".
 COPY_JS = (HERE / "copy-markdown.js").read_text()
 COPY_BTN = ('<button class="mdcopy" type="button" aria-label="Copy this section as Markdown" '
@@ -441,8 +440,7 @@ MANIFEST_TOKENS = {
 
 
 # A design round is the bare real pages, one per option, nothing added: no strip, no labels, no frames, no
-# screenshots (user, 10-31-26: "I'm still seeing screenshots", then of the switcher strip: "never include these top
-# frames"). Each option's pages open as tabs of one new Chrome window (`open-pages`); the chat says which tab is which.
+# screenshots.
 STRIP = {}   # look id -> its round key (the manifest lives in the first option's Today page, invisible)
 ROUNDS = {}  # round key -> title, options [(id, name, desc)], status, manifest
 
@@ -453,8 +451,8 @@ def add_round(key, title, label, options, status, manifest=None, ref=None):
         STRIP[oid] = key
 
 
-# His casing standard for labels: Courtside Scout's titleCase() (src/lib/format.ts); every word capitalized except
-# these, unless first. "remember my casing preference" (user, 10-31-26).
+# Casing standard for labels: every word capitalized except
+# these, unless first.
 SMALL = {"and", "for", "of", "the", "a", "an", "to", "in", "on", "at", "with", "or", "by"}
 LABELS = (r'<(h2|h4|th|dt)\b[^>]*>(.*?)</\1>', r'<span class="(?:uen|st [^"]*|chip|kicker|dd)"[^>]*>(.*?)</span>',
           r'<(?:a|button) class="btn[^"]*"[^>]*>(.*?)</(?:a|button)>', r'<b class="lbl">(.*?)</b>')
@@ -480,14 +478,14 @@ def bare(html, name):
     """Guards: a design page is the bare page (nothing above the site's own header), and labels are Title Case."""
     import re
     # a page cut from the LIVE site opens with invisible parts before its header (a hidden div, a zero-size icon sheet,
-    # two wrappers): those are the site's own, never an added strip (11-04-26, the Backtest round)
+    # two wrappers): those are the site's own, never an added strip
     live = r'(?:<div hidden="">.*?</div>)?(?:<svg width="0" height="0"[^>]*>.*?</svg>)?(?:<div id="app-root"><div class="app">)?'
     if not re.search(r'<body[^>]*>\s*' + live + r'\s*<header class="top">', html, re.S):
         raise SystemExit(f"❌ {name}: something sits above the site header. Design pages carry nothing added: "
-                         f"no strip, label or frame (user, 10-31-26: \"never include these top frames\").")
+                         f"no strip, label or frame.")
     bad = not_title_case(html)
     if bad:
-        raise SystemExit(f"❌ {name}: labels must be Title Case (his standard; small words: {', '.join(sorted(SMALL))}):\n  "
+        raise SystemExit(f"❌ {name}: labels must be Title Case (small words: {', '.join(sorted(SMALL))}):\n  "
                          + "\n  ".join(bad))
     return html
 
@@ -501,7 +499,7 @@ def build_pages(looks):
 
 ROUND1 = ["L1", "L2", "L3"]
 add_round("r1", "Design step 3 · round 1", "Look", [(i, LOOKS[i]["name"], LOOKS[i]["desc"]) for i in ROUND1],
-          "✅ Picked: L3 Boardroom (10-31-26)",
+          "✅ Picked: L3 Boardroom",
           {"project": "VC Scout", "subject": "Sidekick Partners AI Scout: page look", "surface": "theme",
            "claude_rec": REC, "compares": ["visual.base", "visual.accent", "visual.ornament", "visual.font.display"],
            "options": [{"id": i, "name": LOOKS[i]["name"], "desc": LOOKS[i]["desc"], "tokens": MANIFEST_TOKENS[i]}

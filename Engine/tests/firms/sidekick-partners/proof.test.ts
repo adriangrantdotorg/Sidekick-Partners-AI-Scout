@@ -54,7 +54,7 @@ describe("a proof", () => {
     expect(p.amount).toBe(4_400_000);
   });
 
-  it("counts a news site's report too, not only the startup's own (user, 11-04-26): TechCrunch on Lantern", () => {
+  it("counts a news site's report too, not only the startup's own: TechCrunch on Lantern", () => {
     const [post] = JSON.parse(fx("techcrunch-wp-lantern.json"));
     const p = proofFrom(post.content.rendered, post.link, { company: "Lantern Platform", via: "outlet-search", title: post.title.rendered, date: post.date.slice(0, 10) })!;
     expect(p).not.toBeNull();
@@ -67,7 +67,7 @@ describe("a proof", () => {
     expect(proofFrom(fx("mangomint-series-b.html"), "https://www.prnewswire.com/news-releases/mangomint-raises-35-million-series-b-302241113.html", { company: "Mangomint", via: "news-funding" })).toBeNull();
   });
 
-  it("counts investor directories (user, 11-04-26: \"these should of course count\"), never a social post, a job ad or a Google link", () => {
+  it("counts investor directories, never a social post, a job ad or a Google link", () => {
     for (const u of ["https://www.linkedin.com/posts/x", "https://x.com/sidekick/status/1", "https://venturecapitalcareers.com/companies/sidekick-partners/jobs/1", "https://news.google.com/rss/articles/CBMi"]) expect(reputable(u)).toBe(false);
     for (const u of ["https://techcrunch.com/2023/02/24/x/", "https://www.prnewswire.com/news-releases/x.html", "https://www.rebuyengine.com/news-room/x", "https://www.crunchbase.com/organization/rebuy", "https://www.cbinsights.com/investor/sidekick-partners", "https://pitchbook.com/profiles/company/1"]) expect(reputable(u)).toBe(true);
   });

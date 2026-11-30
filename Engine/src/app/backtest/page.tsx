@@ -12,11 +12,11 @@ type Row = Awaited<ReturnType<typeof backtestRows>>[number];
 const proofOf = (b: Row) => b.evidence.find((e) => e.kind === "Proof") || null;
 /** The signal that flagged it: the counting one dated the flag day, else the first that counts. */
 const flagOf = (b: Row) => b.evidence.find((e) => e.counts && e.date === b.flaggedOn) || b.evidence.find((e) => e.counts) || null;
-/** The signal's name inside the sentence (user, 11-04-26: "through its Form D"). */
+/** The signal's name inside the sentence. */
 const via = (kind: string | null) => ({ "Form D": "its Form D", "Hacker News": "a Hacker News post", News: "a news story", "App Store": "its App Store listing" })[kind || ""] || kind || "";
 export const metadata: Metadata = { title: "Backtest" };
 
-/** One startup Scout would have found first (round 1's C, Try It First, user 11-04-26): its lead in days, then one
+/** One startup Scout would have found first: its lead in days, then one
  *  sentence whose links prove each point (the signal, the announcement). */
 function Tile({ b }: { b: Row }) {
   const flag = flagOf(b);
@@ -64,15 +64,15 @@ function Tile({ b }: { b: Row }) {
 
 export default async function Page() {
   const all = await backtestRows(false);
-  // Only the deals Scout would have found first are shown (user, 10-14-26, and 11-04-26: "remove 'No Earlier Signal'")
+  // Only the deals Scout would have found first are shown
   const deals = all.filter((b) => b.ownDeal && b.verdict === "win").sort((a, b) => (b.leadDays || 0) - (a.leadDays || 0));
-  // A deal no reputable page dates yet ("unproven") is not listed (user, 11-04-26: "remove 'Waiting for a Report'"):
+  // A deal no reputable page dates yet ("unproven") is not listed:
   // the Proof Finder searches it again every 30 days, and once a report dates it, a found-first deal joins the tiles above.
   const others = all.filter((b) => !b.ownDeal && b.verdict === "win").slice(0, 12);
   const leads = deals.map((w) => w.leadDays || 0).sort((a, b) => a - b);
   const median = leads.length ? leads[Math.floor((leads.length - 1) / 2)] : 0;
   const ours = `Proven on ${possessive(firm.short)} Deals`;
-  // Proven on the firm's deals first, then Backtest Any Startup (user, 11-04-26)
+  // Proven on the firm's deals first, then Backtest Any Startup
   const toc = [
     ...(deals.length ? [{ id: "firm-deals", label: ours }] : []),
     { id: "any", label: "Backtest Any Startup" },

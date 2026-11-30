@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""The ticker's Live label, four ways (user, 11-02-26, review note Throwaway/Mon, Nov 2nd 2026, 07.20.21pm.md: "the
-'live' needs some kind of illumination to indicates its live. also not a fan of the font. show me 4 variations").
+"""The ticker's Live label, four ways: each gives the label a visible glow and a new typeface.
 
 Sidekick's theme had switched the dot's glow off (a dark dot, no shadow) and set "Live" small; every option lights it
-and changes the type. Each option is the bare Today page cut from the running test site (user: "i need to see them on
-an actual page"), its ticker moving at real speed; only the label changes. ?at=<seconds> freezes every animation.
+and changes the type. Each option is the bare Today page cut from the running test site, so each is judged on a real page, its ticker moving at real speed; only the label changes. ?at=<seconds> freezes every animation.
 Writes R8-<A..D>-today.html. Run with the test site up on :4702: python3 build_live_label.py
 """
 import json

@@ -112,7 +112,7 @@ test(`pages with text on the green stay readable in ${scheme === "light" ? "Ligh
   }
 });
 
-test("Must See: the fit ring sits clear of the chips and the name, and shows no stage or sources (user, 11-02-26)", async ({ page }) => {
+test("Must See: the fit ring sits clear of the chips and the name, and shows no stage or sources", async ({ page }) => {
   await ready(page, "/");
   const hero = page.locator(".x-tile.hero");
   const ring = await hero.locator(".x-tl").boundingBox();
@@ -132,7 +132,7 @@ test("a startup with no icon shows its letter, never Google's blank globe", asyn
   await expect(logo).toHaveText("C");
 });
 
-test("the Shortlist: a Found column in days instead of a New badge, and every fit number shows whole (user, 11-02-26)", async ({ page }) => {
+test("the Shortlist: a Found column in days instead of a New badge, and every fit number shows whole", async ({ page }) => {
   await ready(page, "/");
   const list = page.locator("section[aria-label='Shortlist']");
   await expect(list.locator(".x-rhead")).toContainText("Found");
@@ -177,7 +177,7 @@ test("user's review (11-02-26): sources are links, deal statuses open their sour
 async function everyPage(page: Page) {
   await ready(page, "/");
   const company = (await page.locator("a[title='Open Crownwell in Scout']").first().getAttribute("href"))!;
-  // no Deck Screen (off and incomplete) and no Change Log (user, 11-03-26)
+  // no Deck Screen (off and incomplete) and no Change Log
   return ["/", "/pipeline", company, "/tracking", "/tracking#trends", "/tracking#people", "/tracking#alerts", "/tracking#configure",
     "/settings", "/settings?s=thesis", "/settings?s=scoring", "/settings?s=sources", "/settings?s=jobs", "/settings?s=funds", "/settings?s=trackers", "/settings?s=hidden", "/settings?s=alerts", "/settings?s=ai", "/settings?s=shortcuts", "/settings?s=appearance",
     "/about", "/backtest", "/trends", "/filings", "/co-investors", "/synergistic-funds",
@@ -227,7 +227,7 @@ test("small labels are never in the heading font: Cormorant is for headings, Sou
   }
 });
 
-test("every source Scout links to looks like a link, on every page (user, 11-02-26: link items to showcase proof)", async ({ page }) => {
+test("every source Scout links to looks like a link, on every page", async ({ page }) => {
   await ready(page, "/");
   const href = await page.locator("a[title='Open Crownwell in Scout']").first().getAttribute("href");
   for (const path of ["/", href!, "/pipeline", "/tracking", "/co-investors", "/synergistic-funds", "/filings", "/trends", "/backtest", "/about"]) {
@@ -244,7 +244,7 @@ test("every source Scout links to looks like a link, on every page (user, 11-02-
   }
 });
 
-test("a copy button never sits on a heading, a link or a button (user, 11-02-26: \"fix overlapping icons\")", async ({ page }) => {
+test("a copy button never sits on a heading, a link or a button", async ({ page }) => {
   await ready(page, "/");
   const href = await page.locator("a[title='Open Crownwell in Scout']").first().getAttribute("href");
   // every page that has copy buttons: Today, a company page, Tracking
@@ -271,7 +271,7 @@ test("a copy button never sits on a heading, a link or a button (user, 11-02-26:
   }
 });
 
-test("a company page opens on a cover (user, 11-02-26: round 6's B): what it does under its name, tags that read as tags", async ({ page }) => {
+test("a company page opens on a cover: what it does under its name, tags that read as tags", async ({ page }) => {
   await ready(page, "/");
   const href = await page.locator("a[title='Open Crownwell in Scout']").first().getAttribute("href");
   await ready(page, href!);
@@ -293,7 +293,7 @@ test("a company page opens on a cover (user, 11-02-26: round 6's B): what it doe
   await expect(funds.locator("a")).toHaveAttribute("href", /^https:\/\//);
 });
 
-test("the Pipeline is the Fit Table (user, 11-02-26: \"use this pipeline\"), under its title and filters on a cream card", async ({ page }) => {
+test("the Pipeline is the Fit Table, under its title and filters on a cream card", async ({ page }) => {
   await ready(page, "/pipeline");
   for (const sel of [".ph", ".x-pfilters", ".x-ftable"]) expect(await page.locator(sel).evaluate((el) => getComputedStyle(el).backgroundColor), sel).toBe(CARD);
   const t = page.locator(".x-ftable");
@@ -454,7 +454,7 @@ test("on a phone every card on Today and a company page lines up, 12px from the 
   await ready(page, "/");
   const company = (await page.locator("a[title='Open Crownwell in Scout']").first().getAttribute("href"))!;
   // every page's title card lines up with the cards under it too: Filings', Co-Investors' and Trends' sat 28px in from
-  // their filter chips' card (user's screen review, 11-03-26)
+  // their filter chips' card
   for (const path of ["/pipeline", "/filings", "/co-investors", "/synergistic-funds", "/trends", "/tracking", "/backtest", "/brief"]) {
     await ready(page, path);
     const left = await page.locator("main .ph, main .ph-lede, main .filters, main .lanes, main .list, main .tabs, main .tabadd").evaluateAll((els) =>
@@ -486,7 +486,7 @@ test("the Board's cards read at body size: the startup's line at 16px, its name 
   for (const v of Object.values(sizes)) expect(String(v![1])).toMatch(/Source Sans/);
 });
 
-// Dark is round 3's Blue Charcoal (user, 11-03-26: "use this color scheme", design/pages/FE-tracking.html): only
+// Dark is round 3's Blue Charcoal: only
 // the cards turn dark charcoal with cool grey words and white search boxes; the floor, the header, the ticker and the
 // brass call to action are Light's.
 test("Dark: blue-charcoal cards with white words, white search boxes, the call to action still brass", async ({ page }) => {
@@ -503,7 +503,7 @@ test("Dark: blue-charcoal cards with white words, white search boxes, the call t
   expect(await visit.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(BRASS);
   expect(await page.locator(".x-deal").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(25, 28, 33)");
   expect(await redOnPage(page)).toEqual([]);
-  // the search boxes are white with dark words (user, 11-03-26: "make the highlight area ... white")
+  // the search boxes are white with dark words
   for (const path of ["/filings", "/pipeline", "/tracking"]) {
     await ready(page, path);
     const box = page.locator("main .fsearch").first();
@@ -560,7 +560,7 @@ test("a page header is one card in Dark as in Light, never a box per part", asyn
   expect(await frames("dark")).toEqual(light);
 });
 
-// Co-Investors as a timeline (user, 11-03-26, round 1's C: "use that version", design/pages/CC-coinvestors.html):
+// Co-Investors as a timeline:
 // one feed of deals, newest first, under This Week then each month; no fund cards; the search filters it.
 test("Co-Investors: one timeline of deals, newest first, and the search filters it", async ({ page }) => {
   await ready(page, "/co-investors");

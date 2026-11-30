@@ -1,5 +1,5 @@
-"""Sidekick's dark mode, round 2 (user, 11-03-26, on round 1's Charcoal and Brass Pipeline: "All the brown here is
-hard to read. This page needs to be redesigned. show 3 variations. The color scheme doesn't work here. It's too dark.").
+"""Sidekick's dark mode, round 2 (after round 1's Charcoal and Brass Pipeline read as too brown
+and too dark to read).
 Measured on that page: 45 pieces of text in the warm grey #b3ad9f (headers, industry, Found, counts, filter labels) read
 as brown on charcoal. Each option is lighter, with neutral or cool greys for the words; brass stays only on the call to
 action and the card rules, mint on links and bars. Drawn on the REAL Pipeline of the made-up local Scout, like round 1
@@ -28,7 +28,7 @@ OPTIONS = [
                text3="#b2c9c0", heading="#ffffff", link="#5be8be", gold="#ecd394", green="#43e0b2", amber="#f5c96f", field="#183229",
                chip="#2e554a", chipText="#e3f0eb", track="#3b6457", glow="rgba(48,225,174,.32)")},
     {"id": "C", "name": "Slate Blue", "tag": "Stretch",
-     "desc": "Cool slate-blue cards with white and blue-grey words, mint links: the furthest from the cream look, closest to your dark picks elsewhere.",
+     "desc": "Cool slate-blue cards with white and blue-grey words, mint links: the furthest from the cream look.",
      "p": dict(card="#253243", surface="#2d3b4e", elevated="#364659", border="rgba(255,255,255,.16)", text="#f2f6fa", text2="#d2dbe5",
                text3="#adbaca", heading="#ffffff", link="#62e3c0", gold="#f0d690", green="#43e0b2", amber="#f5c96f", field="#1e2938",
                chip="#364659", chipText="#e4ebf3", track="#43556b", glow="rgba(98,227,192,.30)")},

@@ -1,6 +1,6 @@
 // Deck Screen (VC Scout Plan section 5): a dropped pitch deck's first pass on the firm's screen, then three checks shaped
 // on Slow Ventures' public Slow Lens prompt (Moat, Open Questions, Bottom Line; its structure only, never its beliefs or
-// tone). Shown once in the browser that dropped the deck and never saved (user, 10-30-26). This file is the part the
+// tone). Shown once in the browser that dropped the deck and never saved. This file is the part the
 // browser needs too: the steps and how far a read has got. The question and the answer's shape are in deck-read.ts,
 // the AI call in ai.ts, the reading of the PDF in the browser (src/components/DeckScreen.tsx).
 import { firm, on, type DeckCheck, type DeckStatus, type MoatStrength } from "@/firm";
@@ -18,7 +18,7 @@ export const LENS: DeckCheck[] = [
   { key: "bottomLine", label: "Bottom Line", asks: "One sentence: take the meeting, or pass" },
 ];
 
-/** The Status Table's four words, each defined above the table where it is used (user, 11-02-26: "whats the
+/** The Status Table's four words, each defined above the table where it is used ("whats the
  *  difference between 'partly' and 'a claim'"; never a "!" mark). The AI is given the same definitions. */
 export const DECK_STATUS: Record<DeckStatus, { word: string; means: string }> = {
   shown: { word: "Shown", means: "The deck backs it with facts." },

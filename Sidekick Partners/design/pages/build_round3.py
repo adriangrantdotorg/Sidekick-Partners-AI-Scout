@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Page look, round 3: Boardroom's background, softer and more opulent, plus one futuristic Wall Street.
 
-user, 10-31-26, picking T1 (Billiard Felt): "show me four variations where the background is different. the current
-version feels too static and rough. looking for softer touch, more opulent. Experiment. Also explore a futuristic one,
-perhaps a futuristic Wall Street, but still within that green aesthetic that still matches that corporate vibe."
+Brief after picking T1 (Billiard Felt): four background variations that feel softer and more opulent than the
+static, rough felt, plus one futuristic take on Wall Street that keeps the green, corporate feel.
 Every background is drawn in code (gradients and SVG), sits fixed behind the cards (they glide over it as you scroll)
 and moves slowly; nothing moves for a visitor who asks for reduced motion. Boardroom's cards, brass and type are
 unchanged. Writes V1..V5 -today.html / -company.html, the bare pages, nothing added. Run: python3 build_round3.py

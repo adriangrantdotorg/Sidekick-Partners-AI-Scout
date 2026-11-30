@@ -122,7 +122,7 @@ export function whyFitsLine(i: { name: string; description: string; thesisArea: 
   // A bare name or a stripped-to-nothing sentence never leaves the line starting with ":" or "," (10-14-26).
   const what = ownWhat(d) || standInWhat(area);
   // A portfolio tie is only ever the "Overlaps with …" tag, for real competitors; the line never says "near X in the
-  // portfolio" (user, 10-30-26: 305 cards read "near Religion of Sports" from a loose keyword match).
+  // portfolio".
   const head = play ? `${what}: ${play.label}, like ${play.parallel}` : `${what}, inside ${firm.short}'s thesis`;
   let fact = "";
   if (i.amount) fact = `raised ${fmtMoney(i.amount, i.currency)}${i.stage !== "unknown" ? " " + (i.stage === "pre-seed" ? "pre-seed" : i.stage === "seed" ? "seed" : i.stage === "series-a" ? "Series A" : "") : ""}`.trim();
@@ -142,7 +142,7 @@ export function ownWhat(description: string | null): string {
   return d.length > 30 && !HEADLINE.test(d.split(/(?<=[.!?])\s/)[0]) ? shortWhat(d) : "";
 }
 /** A description that says nothing: no words of its own, or fewer than three ("Homepage", the name again). The enrich
- *  job replaces it with the company's own homepage description (user, 11-10-26: "if a website is known, then surely
+ *  job replaces it with the company's own homepage description ("if a website is known, then surely
  *  there should be a description"). */
 export function weakDescription(description: string | null): boolean {
   return ownWhat(description).split(/\s+/).filter(Boolean).length < 3;

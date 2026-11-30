@@ -1,11 +1,11 @@
-// Gaps Become Questions (Plan's next step, user, 11-04-26): the memo draft states only what Scout knows, with no
+// Gaps Become Questions: the memo draft states only what Scout knows, with no
 // [TBD] in its sections. A section with nothing known is one line pointing to the questions; every open point is a
 // numbered question to the founder at the end, grouped by section; then the sources. Pure, so it is tested without AI.
 // Sample of record: `Sidekick Partners/design/memo/Rebuy memo (Gaps Become Questions).md` (15 questions, 790 words).
 
 /** The most questions a draft may ask the founder (the sample's 15). */
 export const MAX_QUESTIONS = 15;
-/** user, 11-05-26: unclear items go "in a section called 'Questions for Founders'" (was Questions for the First Meeting). */
+/** unclear items go "in a section called 'Questions for Founders'" (was Questions for the First Meeting). */
 export const QUESTIONS_HEADING = "Questions for Founders";
 /** Question groups that are never a gap the founder fills: the call and the next steps are the firm's own. */
 const NOT_A_GAP = /^(recommendation|next steps)$/i;

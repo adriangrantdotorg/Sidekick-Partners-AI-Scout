@@ -1,8 +1,8 @@
-"""The logo of record's one sizing rule (After Hours E1, user 10-31-26: "e1"): every picture that draws Sidekick's
-logo with AI SCOUT beside it takes its numbers from here, never its own math (11-03-26: the share image redid the math,
+"""The logo of record's one sizing rule (After Hours E1): every picture that draws Sidekick's
+logo with AI SCOUT beside it takes its numbers from here, never its own math (a share image that redid the math once
 left out Bodoni's 0.77, and drew AI SCOUT 23% short and off Sidekick's line).
 
-Measured 10-31-26: Sidekick's logo PNG is 463 units tall; its letters ("S", the "k" ascenders) are 300 units tall and
+Measured from the files: Sidekick's logo PNG is 463 units tall; its letters ("S", the "k" ascenders) are 300 units tall and
 reach its bottom edge, so AI SCOUT sits on the row's baseline. Bodoni Moda 600's capitals are 0.77 of its font size.
 The site's header (brand/theme.css: the logo 30px, AI SCOUT 25.2px) follows the same rule; Engine's test
 tests/firms/sidekick-partners/lockup.test.ts fails if it drifts.

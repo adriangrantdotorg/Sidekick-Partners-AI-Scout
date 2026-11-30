@@ -38,7 +38,7 @@ export const MORE = [
   { href: "/about", label: "About" },
 ];
 const ALL_PAGES = [...NAV, ...MONEY, ...MORE];
-// a week with no trend hides Trends everywhere: the top bar, the phone tab bar, ⌘K and g t (user, 11-04-26: "if
+// a week with no trend hides Trends everywhere: the top bar, the phone tab bar, ⌘K and g t ("if
 // there are scenarios where there are no trends, then the trend page should be hidden"); the layout reads the count
 const TrendsOn = createContext(true);
 const NAV_NO_TRENDS = NAV.filter((p) => p.href !== "/trends");
@@ -61,7 +61,7 @@ export function Logo() {
   );
 }
 
-/** The Demo tag beside the logo (user, 11-12-26; Sidekick's pick: Sidekick Partners/design/demo-signal, A1). Only a
+/** The Demo tag beside the logo. Only a
  *  site with a builder is someone's demo, so the public copy (no builder) draws none. */
 function DemoTag() {
   return BUILDER.name ? (
@@ -713,7 +713,7 @@ function SaveRefresh() {
   useEffect(() => {
     let t: ReturnType<typeof setTimeout> | undefined;
     // while the purge is on its way, a link clicked opens only after it lands: before, a click on Tracking right after
-    // a Track could open the browser's old copy (user, 11-03-26: "I had to hit refresh"; under load the purge took
+    // a Track could open the browser's old copy ("I had to hit refresh"; under load the purge took
     // longer than the 600 ms a test waited, 11-04-26)
     let pending: Promise<void> | null = null;
     let done: (() => void) | null = null;

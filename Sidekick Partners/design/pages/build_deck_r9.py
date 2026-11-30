@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""The Deck Screen's read, round 9: round 7's D (Status Table, user's pick) revised from his note of 11-02-26:
-"no where in the app should be things like '! A Claim' or '! No Holdout Test' this formatting is not standard",
-"whats the difference between 'partly' and 'a claim'", "thin should be on a separate line", "'no holdout test' is
-unclear, rephrase", and his rule: "If I'm asking a question about it, it's because it's not clear to the end user".
+"""The Deck Screen's read, round 9: round 7's D (Status Table) revised so that no label opens with a nonstandard "!"
+marker, each status is clearly different from the others, "Thin" sits on its own line, and every label reads
+clearly to the end user without needing an explanation.
 
 So every status is a word with a mark (never "!"), and the four words are defined on the page, above the table. The
 Unit Economics heading and the Red Flags below are the live site's, already changed. Writes R9-deck.html. Run with the

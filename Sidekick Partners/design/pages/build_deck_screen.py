@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""The Deck Screen's read, four ways (user, 11-02-26, review note Throwaway/Mon, Nov 2nd 2026, 07.20.21pm.md, on The
-Screen and Moat and Open Questions: "needs to be more visual, more charts. more easier to scan via eyes. currently it is
-text heavy and dense. there has to be better ways to communicate numbers. show me 4 variations").
+"""The Deck Screen's read, four ways of The Screen and Moat and Open Questions, made more visual:
+charts and small pictures of each number in place of dense text, so the read scans at a glance.
 
 Each option is the whole bare Deck Screen result for the made-up Cartwise deck, cut from the running test site; only
 the two sections change. Their status marks (answered, partly, a claim, missing) and key figures are written by hand

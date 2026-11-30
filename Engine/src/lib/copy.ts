@@ -33,7 +33,7 @@ export function cleanCopy(s: string | null | undefined): string {
     .replace(/\blanes\b/gi, "thesis")
     .replace(/\blane\b/gi, "thesis")
     // a portfolio tie in prose ("near Religion of Sports in the portfolio", "close to Wizard and Stay Tuned in the
-    // portfolio") is gone: only real competitors get one, as the Overlaps With tag (user, 10-30-26)
+    // portfolio") is gone: only real competitors get one, as the Overlaps With tag
     .replace(/ in the [A-Z][a-z]+ area of the thesis, (near|close to|next to) [^;.]+? in the portfolio/g, `, inside ${firm.short}'s thesis`)
     .replace(/,? (near|close to|next to) [^;.]+? in the portfolio/g, "")
     .replace(/thesis areas?/gi, "thesis")

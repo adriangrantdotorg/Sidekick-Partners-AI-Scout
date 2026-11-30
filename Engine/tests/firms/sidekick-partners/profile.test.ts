@@ -18,7 +18,7 @@ describe("Sidekick's profile is the one loaded", () => {
     expect(NAMES.filings).toBe("Filings");
     expect(firm.thesis.areas.map((a) => a.label)).toEqual(["Premium Consumer Brands", "Consumer Health", "E-Commerce Software", "Vertical SaaS + Embedded Payments", "Tech-Enabled Roll-Ups + AI Services"]);
     expect(CAP).toBe(30_000_000);
-    // Culture's 15 out (Plan section 4); Scout presumes no deck (user, 11-02-26), so Unit Economics' 20 went 5 each to
+    // Culture's 15 out (Plan section 4); Scout presumes no deck, so Unit Economics' 20 went 5 each to
     // Thesis Fit, Stage and Check, Signal Strength and Team; the parts add up to 100
     expect(DEFAULT_WEIGHTS).toEqual({ thesis: 35, stage: 25, signal: 20, culture: 0, unitEconomics: 0, team: 15, geo: 5 });
     expect(Object.values(DEFAULT_WEIGHTS).reduce((a, b) => a + b, 0)).toBe(100);
@@ -99,7 +99,7 @@ describe("the portfolio list page", () => {
 });
 
 describe("the memo and the buyers", () => {
-  // a typical memo's order with the recommendation first, the thesis's screen inside it, and no deck (user, 11-04-26)
+  // a typical memo's order with the recommendation first, the thesis's screen inside it, and no deck
   it("the memo reads like a typical investment memo, and needs no deck", () => {
     const md = firm.memo.outline({ name: "Glossa", area: "Vertical SaaS + Embedded Payments", round: "$3M Seed", play: null, description: "Salon software.", descriptionUrl: null, domain: null, founders: "[TBD]", whyFits: "", portfolio: "", fit: 61, found: "11-03-26", investors: "Salt VC (https://example.com/a)", signals: "2 stories from 2 sources, newest 11-03-26 (listed at the end)", buyers: "- Instacart: bought Caper (10-21), about $350M: https://example.com/b" });
     const heads = [...md.matchAll(/^## \d+\. (.+)$/gm)].map((m) => m[1]);

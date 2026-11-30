@@ -8,7 +8,7 @@ const Mk = () => (
   </svg>
 );
 
-/** Only the signals that count (user, 11-04-26: "redesign to only show Counts"); the rejected ones stay in the
+/** Only the signals that count; the rejected ones stay in the
  *  data, so a "none" answer can still say how many Scout checked. Nothing is drawn when none counts. */
 export function EvidenceRows({ rows }: { rows: Evidence[] }) {
   const counting = rows.filter((e) => e.counts);

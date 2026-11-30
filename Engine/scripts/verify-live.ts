@@ -108,7 +108,7 @@ for (const l of links) {
 }
 if (!LIGHT) {
 // residue is measured as rows the browser suite ADDS, never against zero: the team's own clicks
-// (a status change, a tracked trend) are real use, not residue (10-14-26, user's review left three rows).
+// (a status change, a tracked trend) are real use, not residue.
 const counts = async () => ((await sql`select (select count(*) from votes)::int v, (select count(*) from companies where tracked)::int t, (select count(*) from trends where tracked)::int tt, (select count(*) from change_log)::int c`) as { v: number; t: number; tt: number; c: number }[])[0];
 const before = await counts();
 // the browser suite, read-only

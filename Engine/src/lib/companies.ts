@@ -41,7 +41,7 @@ export function isGenericName(n: string): boolean {
   if (/^\d+$/.test(name)) return true;
   // a phrase, not a name: "This week", "Liverpool graduate" (the backfill, 10-26-26). A multi-word name is capitalized
   // word by word; a lowercase word other than a small one means a phrase. Small words and a leading "A" are fine:
-  // "A Vinyl Bar in Shibuya" is a real company (raised $5.5M; user, 10-26-26).
+  // "A Vinyl Bar in Shibuya" is a real company.
   const raw = name.split(/\s+/);
   if (/^(this|that|these|those)$/i.test(raw[0]) && raw.length > 1) return true;
   if (raw.length > 1 && raw.slice(1).some((w) => /^[a-z]{2,}$/.test(w) && !/^(and|of|the|in|on|at|for|by|to|with|from|an?|de|la|le|du|da|di|von|van)$/.test(w))) return true;

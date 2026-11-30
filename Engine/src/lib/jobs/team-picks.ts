@@ -46,7 +46,7 @@ export async function addTeamPicks(ctx: Ctx): Promise<number[]> {
   return added;
 }
 
-/** The whole of it at once, for a ship (scripts/team-picks.ts, run by update.sh before the build; user, 11-11-26:
+/** The whole of it at once, for a ship (scripts/team-picks.ts, run by update.sh before the build; 
  *  "i want all this stuff that happens tomorrow to happen immediately after ship … i want these companies live asap"):
  *  the card, then its website, logo and pictures, then its score. Only the cards it just added are touched, so a ship
  *  with nothing new costs two lookups a pick. */

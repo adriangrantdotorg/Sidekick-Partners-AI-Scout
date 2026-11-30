@@ -1,7 +1,7 @@
 "use client";
 // Deck Screen (Plan section 5): drop a pitch deck and Scout reads it the way a partner would. The PDF is read here in
 // the browser (its text page by page, and pictures of the pages that carry charts), the AI answers through
-// /api/deck, and the result shows once: nothing is saved (user, 10-30-26). Designs: Sidekick Partners/design/pages/
+// /api/deck, and the result shows once: nothing is saved. Designs: Sidekick Partners/design/pages/
 // S2-deck-reading.html and S3-deck-result.html.
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -119,7 +119,7 @@ type Phase =
   | { k: "result"; r: DeckResult; fit: Fit | null; match: { id: number; name: string } | null }
   | { k: "error"; msg: string; file?: File };
 
-// a red flag is a warning: where this deck stands on it, worst first (user, 11-02-26: "redesigned to communicate these
+// a red flag is a warning: where this deck stands on it, worst first ("redesigned to communicate these
 // are red flags and thus warnings")
 const SEEN: Record<string, string> = { found: "Found in This Deck", missing: "Not Addressed in the Deck", clear: "Cleared by the Deck" };
 const SEEN_ORDER: Record<string, number> = { found: 0, missing: 1, clear: 2 };

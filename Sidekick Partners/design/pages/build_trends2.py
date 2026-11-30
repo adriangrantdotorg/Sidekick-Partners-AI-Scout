@@ -1,8 +1,6 @@
-"""The Trends page, round 2 (user, 11-04-26): he picked round 1's B, Two Columns, and marked its two text links
-"Find Startups" and "Timeline": "It is unclear, given the user interface, what these items are. Show me three
-variations that better communicate what these items are and distinguish them from the other elements in the card."
-Also in this round: the outlet icons draw (round 1 escaped their addresses twice) and the shorter description ("Make
-this more concise and easier to understand").
+"""The Trends page, round 2: three variations of round 1's B, Two Columns, that make its two text links
+"Find Startups" and "Timeline" clearer: each says what it opens and stands apart from the other elements in the card.
+Also in this round: the outlet icons draw (round 1 escaped their addresses twice) and a shorter, plainer description.
 
 Each option is round 1's B with only the two links redrawn. In each, Timeline opens the trend's stories in place.
 
@@ -45,8 +43,7 @@ def two_col(t, links_html, right_extra=""):
 # ---------- A · Labeled Buttons: two outlined buttons with an icon and the full words ----------
 def a(ts):
     def one(t):
-        # the stories open in a row of their own under the buttons, so no button moves (user, 11-04-26: "Clicking the
-        # 'See the three stories' button causes the button to jump lines. That should not be the case.")
+        # the stories open in a row of their own under the buttons, so clicking a button never makes it jump lines
         links = (f'<input type="checkbox" class="tl-tog" id="st-{t["id"]}" hidden>'
                  f'<div class="la-row"><a class="la-btn" href="{t["pipeline"]}" title="Opens the Pipeline, filtered to startups in this trend">{ICON["search"]}Find Startups in This Trend</a>'
                  f'<label class="la-btn" for="st-{t["id"]}" title="Shows the stories behind this trend">{ICON["list"]}See the {t["nsrc"]} Stories</label></div>{stories(t)}')
@@ -140,7 +137,7 @@ def main():
     shell = re.sub(r'(<p class="ph-lede">).*?(</p>)', lambda m: m.group(1) + LEDE + m.group(2), shell, count=1, flags=re.S)
     shell = re.sub(r'(<html\b[^>]*?)data-theme="[^"]*"', r'\1data-theme="dark"', shell, count=1)
     ts = r1.trends(shell)
-    for t in ts:  # the fixed Find Startups address (11-04-26): the trend's play, not the word "play"
+    for t in ts:  # the Find Startups address: the trend's play, not the word "play"
         t["pipeline"] = f'{SITE}/pipeline?play={t["id"][5:]}' if t["id"].startswith("play-") else t["pipeline"]
     manifest = {"project": "VC Scout", "subject": "Sidekick Trends: what Find Startups and Timeline are", "surface": "layout", "claude_rec": "B",
                 "compares": ["ux.structure", "ux.detail"],

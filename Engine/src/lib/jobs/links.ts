@@ -1,4 +1,4 @@
-// News Links (Plan step 13b; user, 11-04-26: "open each link once"). Google News hands Scout links that hold only an
+// News Links. Google News hands Scout links that hold only an
 // id (news.google.com/rss/articles/CBMi…). Each one Scout shows is opened once (about 4 s: src/lib/sources/gnews.ts),
 // and the article's own address (techcrunch.com/…) replaces it in every place it is stored, so company pages, fund
 // deals, trends, the Monday brief and Copy as Markdown link the outlet. Every job opens the links it just saved as it

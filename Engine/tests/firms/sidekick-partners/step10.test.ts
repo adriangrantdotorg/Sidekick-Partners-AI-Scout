@@ -119,7 +119,7 @@ describe("Unit Economics, off: its lines and helpers kept for Phase II", () => {
       }
     }
   });
-  it("every Verified reference links its source, so the label opens its proof (user, 11-02-26: link items to showcase proof)", () => {
+  it("every Verified reference links its source, so the label opens its proof", () => {
     const missing = AREAS.flatMap((a) => ueLines(a).filter((l) => l.status === "verified" && !l.source?.url).map((l) => `${a}: ${l.label}`));
     expect(missing).toEqual([]);
   });
@@ -134,7 +134,7 @@ describe("Unit Economics, off: its lines and helpers kept for Phase II", () => {
     expect(by.retailReach).toMatchObject({ kind: "est", value: "Its news names Sephora and Target", earns: false });
     expect(by.repeat90).toMatchObject({ kind: "est", value: "Sells by subscription or refill: a weak signal" });
     expect(by.cac).toMatchObject({ kind: "unk", value: "Unknown", note: null });
-    // short and actionable (user, 11-02-26: "too verbose and unclear"); the page adds Drop a Deck after it
+    // short and actionable; the page adds Drop a Deck after it
     expect(ueNote(rows, 0, 20)).toBe("Unit Economics: 0 of 20 until a deck adds numbers.");
     expect(ueNote(ueRows("ecommerce-software", null, h.answer.unitEconomics), 8, 20)).toBe("Unit Economics: 8 of 20, from the deck's numbers.");
   });
@@ -251,7 +251,7 @@ describe("Deck Screen", () => {
     expect(fit.score).toBeGreaterThan(40);
     expect(deckSchema().safeParse({ ...h.answer, area: "sports" }).success).toBe(false);
   });
-  // the Status Table (user's pick, round 7's D; "i thought i already selected build the table", 11-02-26)
+  // the Status Table
   it("each check comes back as a status, a key figure and a line, the moat as a strength, the vaguest claim quoted", () => {
     const r = toResult(deckSchema().parse(h.answer) as DeckAnswer, "Cartwise.pdf");
     expect(r.screen.map((s) => s.status)).toEqual(["shown", "partial", "claimed", "shown", "shown", "absent"]);

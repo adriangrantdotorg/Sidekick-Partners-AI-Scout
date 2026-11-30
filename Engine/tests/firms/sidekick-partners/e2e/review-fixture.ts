@@ -1,4 +1,4 @@
-// The screen review's copy of the test Scout (user, 11-02-26: "let me see this", the moving parts nobody had shown
+// The screen review's copy of the test Scout ("let me see this", the moving parts nobody had shown
 // him): the browser-test startups and a launch halfway through, so Today shows the launch progress page (the made-up
 // trends joined the shared test data on 11-03-26, fixture.ts TRENDS). Since 11-03-26 ("add sample data here so i can see what it looks
 // like": Co-Investors and Tracking) the funds, deals, Tracking items and filings come with the shared test data

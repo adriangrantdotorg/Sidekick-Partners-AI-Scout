@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""The Shortlist's New badge, four ways (user, 11-02-26: "I don't like the 'new' badge. Show me four variations").
+"""The Shortlist's New badge, four ways.
 
-Each option is the real Shortlist card, drawn with the site's own stylesheet (copied from the local test site, Plan step
-11) and the test site's six made-up startups; only the New marker changes. The broken favicon is already fixed here:
+Each option is the real Shortlist card, drawn with the site's own stylesheet (copied from the local test site) and the test site's six made-up startups; only the New marker changes. The broken favicon is already fixed here:
 a startup with no icon shows its letter. Writes new-badge.html. Run with the test site up (cd Engine && SCOUT_PGLITE=
 .local-db/sidekick-fixture.tar.gz NEXT_PUBLIC_SCOUT_FIRM=sidekick-partners npx next start -p 4702): python3 build_new_badge.py
 """
@@ -69,7 +68,7 @@ main.nb{max-width:1440px;margin:0 auto;padding:28px 0 60px}
 
 
 def live_css() -> str:
-    """The site's own stylesheet, saved beside this page (webshot reads only the page's folder)."""
+    """The site's own stylesheet, saved beside this page (some screenshot tools read only the page's folder)."""
     dst = HERE / "assets" / "live-scout.css"
     try:
         html = urllib.request.urlopen(SITE + "/", timeout=10).read().decode()

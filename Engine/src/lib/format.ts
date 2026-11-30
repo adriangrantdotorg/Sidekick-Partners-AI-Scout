@@ -87,7 +87,7 @@ export function ago(d: Date | string | number | null | undefined, now = Date.now
 }
 
 /** How long ago, in whole days and spelled out: "Today", "1 day ago", "5 days ago", "3 weeks ago" (the Shortlist's
- *  Found column, user 11-02-26: "use relative dates like 1 day ago, 5 days ago"). */
+ *  Found column, "use relative dates like 1 day ago, 5 days ago"). */
 export function agoDays(d: Date | string | number | null | undefined, now = Date.now()): string {
   if (d === null || d === undefined || d === "") return "";
   const t = d instanceof Date ? d.getTime() : new Date(d).getTime();

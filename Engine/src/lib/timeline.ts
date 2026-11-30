@@ -1,4 +1,4 @@
-// The Co-Investors feed as a timeline (user, 11-03-26: "The purpose of this section is to showcase recent deals done by
+// The Co-Investors feed as a timeline ("The purpose of this section is to showcase recent deals done by
 // firms they've co-invested with. This needs to look more like a news feed, sorted with the most recent at the top", then
 // round 1's C, Timeline: "use that version"). One entry per deal, newest first, under its month (This Week first): the
 // deals the co-investor watch found in the news, and the checked rounds the co-investors shared with the firm. Pure, so

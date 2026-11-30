@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Page look, round 2: Boardroom (L3) with a richer green, three textures.
 
-user, 10-31-26, picking L3: "the green blackground needs to feel more luxury, leather texture. almost like the felt
-or the texture of a pool table (but of course classy, 80s wall street style)".
+Brief after picking L3: the green background should feel more luxurious, like leather or the felt
+of a pool table, but classy, in an 80s Wall Street style.
 Each texture is drawn in code (SVG noise tiles, no image files) and laid under Boardroom's cream cards, unchanged.
 Writes T1..T3 -today.html / -company.html, the bare pages, nothing added. Run: python3 build_round2.py
 """
@@ -90,7 +90,7 @@ for tid, t in TEXTURES.items():
 
 
 b.add_round("r2", "Design step 3 · round 2", "Texture", [(i, t["name"], t["desc"]) for i, t in TEXTURES.items()],
-            "✅ Picked: T1 Billiard Felt (10-31-26)",
+            "✅ Picked: T1 Billiard Felt",
             {"project": "VC Scout", "subject": "Sidekick Partners AI Scout: Boardroom background texture", "surface": "theme", "claude_rec": REC,
              "compares": ["visual.texture"],
              "options": [{"id": i, "name": t["name"], "desc": t["desc"], "tokens": {"visual": dict(b.MANIFEST_TOKENS["L3"]["visual"], bg=t["ground"], texture=t["name"].lower())}}

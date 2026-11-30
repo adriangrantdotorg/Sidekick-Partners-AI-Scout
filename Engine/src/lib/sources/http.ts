@@ -5,7 +5,7 @@ import { db, hasDb } from "@/db";
 import { firm } from "@/firm";
 
 const SITE = () => process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "local");
-/** The name every outside site sees: the project's own, never a firm's (user, 10-31-26), so no firm sets it. */
+/** The name every outside site sees: the project's own, never a firm's, so no firm sets it. */
 export const UA_NAME = "VCScout";
 export const UA = () => `${UA_NAME}/1.0 (+${SITE()})`;
 /** The contact the SEC asks for in every request: the deploy setting SEC_CONTACT_EMAIL, the address the person who

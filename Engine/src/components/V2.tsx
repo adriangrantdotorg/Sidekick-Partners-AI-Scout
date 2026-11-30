@@ -401,7 +401,7 @@ export function SignalsPop({ c }: { c: CompanyCard }) {
 
 /* ---------- the picture ---------- */
 /** `sky`: with no product picture (or when it fails to load), draw Brand Sky instead of the gray logo tile: Must See,
- *  the On the Radar cards, the Pipeline's rows and the company page (user, 10-30-26). */
+ *  the On the Radar cards, the Pipeline's rows and the company page. */
 export function MediaView({ c, sky }: { c: CompanyCard; sky?: boolean }) {
   const [bad, setBad] = useState(false);
   const m: Media = bad ? { kind: "logo", logo: c.logo || undefined } : c.media;
@@ -505,7 +505,7 @@ function useClearMark(ref: React.RefObject<HTMLDivElement | null>, key: string) 
 
 /** Must See with no product picture: Brand Sky (src/lib/brand.ts). The startup's own art and logo when its site has
  *  them, else a sky in its colors with its icon and name, else its thesis area's sky with a letter tile and name; a
- *  picture that fails to load drops to the next tier, so the masthead never shows a gray letter (user, 10-30-26). */
+ *  picture that fails to load drops to the next tier, so the masthead never shows a gray letter. */
 export function BrandSky({ c }: { c: CompanyCard }) {
   const [bad, setBad] = useState({ art: false, mark: false, icon: false });
   const b = c.media.brand || {};
@@ -687,7 +687,7 @@ export function Tile({ c }: { c: CompanyCard }) {
 }
 
 /** Must See: the highest thesis-fit startup recently in the news. No website button when no official site is
- *  known, and no Funds Raised when the amount is unknown (user, 10-26-26). */
+ *  known, and no Funds Raised when the amount is unknown. */
 export function Hero({ c }: { c: CompanyCard }) {
   const a = useActions(c);
   if (a.gone) return null;
@@ -696,7 +696,7 @@ export function Hero({ c }: { c: CompanyCard }) {
       <div className="x-tm">
         {usesSky(c.media) ? <BrandSky c={c} /> : <MediaView c={c} sky />}
         <div className="x-scrim" />
-        {/* the whole picture opens the company (user, 11-04-26: "Background image and the name of the company should
+        {/* the whole picture opens the company ("Background image and the name of the company should
             all be clickable and lead to the details page"); the buttons and links on it stay their own */}
         <Link className="x-tmlink" href={`/company/${c.id}`} data-act="open" aria-label={`Open ${c.name} in Scout`} title={`Open ${c.name} in Scout`} tabIndex={-1} />
         <div className="x-tl">
@@ -815,7 +815,7 @@ export function Combine({ cards: all }: { cards: CompanyCard[] }) {
             <span className="x-rpos">{i + 1}</span>
             <Logo src={c.logo} name={c.name} cls="x-logo sm" />
             <span className="x-rname">{c.name}</span>
-            {/* when Scout found it, in days (user, 11-02-26: it replaced the New badge here) */}
+            {/* when Scout found it, in days */}
             <span className="x-rfound">
               <Ago date={c.firstSeen} days ch={11} />
             </span>
@@ -836,7 +836,7 @@ type RF = { bucket: string; area: string; fit50: boolean; newonly: boolean };
 const NONE: RF = { bucket: "", area: "", fit50: false, newonly: false };
 const PAGE = 18;
 /** On the Radar's filters and Show More in the address (?funds=lt5&fit=50&new=1&shown=36), so Back from a startup
- *  returns to the same tiles (user, 11-10-26, the Pipeline's twin). */
+ *  returns to the same tiles. */
 export function radarKeys(f: RF, limit: number): Record<string, string> {
   return { funds: f.bucket, area: f.area, fit: f.fit50 ? "50" : "", new: f.newonly ? "1" : "", shown: limit > PAGE ? String(limit) : "" };
 }
@@ -1034,7 +1034,7 @@ export function DealSheet({ c, bars, hint, note, investors, off }: { c: CompanyC
             <h1 className="x-dname">{c.name}</h1>
             <div className="x-tags x-meta">
               <Area c={c} />
-              {/* when Scout found it, in days, as in the Shortlist (user, 11-02-26: no New pill) */}
+              {/* when Scout found it, in days, as in the Shortlist */}
               <span className="x-found">
                 Found <Ago date={c.firstSeen} days ch={0} />
               </span>
@@ -1228,7 +1228,7 @@ export function Theater() {
   // false once the browser shows the file has no sound track: most product videos on a company's own site are silent
   // background loops (11-04-26: 5 of the 9 live videos, Spine's among them), so Mute can't make them play sound
   const [sound, setSound] = useState<boolean | undefined>(undefined);
-  // the scrub bar (user, 11-05-26: the scrub bar and controls must be viewable while a video plays): where the video
+  // the scrub bar: where the video
   // is and how long it runs, from the file itself or from what YouTube reports
   const [at, setAt] = useState(0);
   const [dur, setDur] = useState(0);

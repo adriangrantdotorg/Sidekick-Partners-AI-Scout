@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Page look, round 4: three variations of V5, Emerald Exchange (the futuristic Wall Street).
 
-user, 10-31-26: "show 3 variations of V5." Each keeps V5's dark emerald floor and slow aurora, the logo and the
+Each variation keeps V5's dark emerald floor and slow aurora, the logo and the
 type; they differ in one big idea each: smoked-glass cards, market lines across the background, or a Wall Street
 skyline at night. Writes F1..F3 -today.html / -company.html the bare pages, nothing added. Run: python3 build_round4.py
 """

@@ -90,9 +90,8 @@ thesis. Picks appear on this page as Scout finds them. After this first run, Sco
 
 
 def deck_reading():
-    # What each check does for the reader (user, 10-31-26: "Better communicate what is actually happening here and why
-    # it is of value to the reader. Instead of things like "founder," maybe it's "founder startup fit." Also remember my
-    # casing preference.")
+    # What each check does for the reader: say what is actually happening and why it is of value, name each check by what
+    # it judges ("Founder–Startup Fit", not "Founder"), and keep labels in title case.
     steps = [("done", "Read the Deck", "All 18 pages, text and charts"),
              ("done", "Stage and Raise", "Is this a round Sidekick invests in, at a check size it writes?"),
              ("now", "Unit Economics", "Margins, payback and retention against 2025-26 benchmarks · reading page 9 of 18"),
@@ -115,7 +114,7 @@ meeting with a first pass already done.</p>
 <div class="progline"><span>A first pass takes about 2 minutes</span><span>About a minute left</span></div>
 <ul class="steps">{lis}</ul></section>
 <section class="already notsavedbar"><b>Not Saved</b><span>You're viewing a prototype, so this result disappears when you leave
-the page. Saving comes in Phase II, once user joins the team.</span></section>"""
+the page. Saving comes in a later version.</span></section>"""
     return b.page("S", "", body, title="Deck Screen (reading)")
 
 
@@ -133,7 +132,7 @@ def deck_result():
     body = f"""
 <p class="crumb">Deck Screen › Cartwise</p>
 <section class="already notsavedbar"><b>Not Saved</b><span>You're viewing a prototype, so this result disappears when you leave
-the page. Saving comes in Phase II, once user joins the team.</span></section>
+the page. Saving comes in a later version.</span></section>
 
 <section class="deal"><div class="dealart" style="--m:{b.MONO["Cartwise"]}">{mono("Cartwise", True)}</div>
 <div class="dealbody"><h1>Cartwise</h1><p class="lede">AI upsell offers for Shopify brands.</p>

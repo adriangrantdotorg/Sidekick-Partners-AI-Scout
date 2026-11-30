@@ -135,7 +135,7 @@ describe("backtest truth rules", () => {
   });
 });
 
-describe("news links (user, 11-04-26: \"open each link once\")", () => {
+describe("news links", () => {
   it("every job opens the links it saved as it finishes, and Refresh Now right after its answer", () => {
     const idx = readFileSync(join(__dirname, "../../src/lib/jobs/index.ts"), "utf8");
     const run = idx.slice(idx.indexOf("export async function runNamed"));
@@ -205,7 +205,7 @@ function files(dir: string, out: string[] = []): string[] {
 const SRC = files("src").map((f) => ({ f, s: readFileSync(f, "utf8") }));
 
 describe("guards on the source", () => {
-  it("only a startup takes a vote: every vote button is that startup's own vote (user, 11-05-26: \"startup votes only\")", () => {
+  it("only a startup takes a vote: every vote button is that startup's own vote", () => {
     // a vote on a deal, filing, trend, founder, alert hit or sponsor was saved and counted, and nothing read it; only a
     // startup's vote moves its fit score (src/lib/jobs/score.ts). A row tied to a startup votes for that startup.
     const bad: string[] = [];
@@ -313,7 +313,7 @@ describe("round 3 fixes (10-14-26)", () => {
   });
 });
 
-describe("labels never start with an exclamation mark (user, 11-02-26: \"no where in the app should be things like '! A Claim'\")", () => {
+describe("labels never start with an exclamation mark", () => {
   it("no JSX text or string on screen opens with '! '", () => {
     const walk = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
     const files = [...walk("src/components"), ...walk("src/app")].filter((f) => /\.tsx?$/.test(f));
@@ -328,7 +328,7 @@ describe("labels never start with an exclamation mark (user, 11-02-26: \"no wher
   });
 });
 
-// user, 11-03-26: "I tracked a company, then went to the tracking page. I had to hit refresh to see that company".
+// "I tracked a company, then went to the tracking page. I had to hit refresh to see that company".
 // The browser keeps its own copies of pages it has loaded; only a save through src/lib/client.ts (postJSON / sendJSON)
 // tells the Shell to drop them. A save with a bare fetch would bring the stale page back.
 describe("every save goes through the shared helper, so the next page shows it", () => {

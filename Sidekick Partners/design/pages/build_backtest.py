@@ -1,12 +1,10 @@
-"""The Backtest page, round 1 (user, 11-04-26, note `Throwaway/Wed, Nov 4th 2026, 04.44.14pm.md`): "the layout of
-this page needs to be redesigned to more clearly communicate it ... backtesting is not just about finding deals that
-Scout would have discovered from Sidekick's own portfolio, but any startup can be backtested ... Come up with 5
-variations ... Better communicate the different sections. Also note that the 'on this page' area will need to be
-updated as well."
+"""The Backtest page, in several layout options. Each one makes clear that backtesting covers more than the deals Scout
+would have found in Sidekick's own portfolio: any startup can be backtested. Each option also separates the page's
+sections clearly and updates the On This Page rail to match.
 
 Each option is the LIVE Backtest page (its header, ticker, title and footer; scripts left out) with the page's body
 and its On This Page rail redrawn. Sidekick's deals are the live backtest rows (`backtest-rows.json`, read from the live
-database during the 11-04-26 live run); the two startups backtested on request are made up and tagged Sample.
+database); the two startups backtested on request are made up and tagged Sample.
 
     python3 "Sidekick Partners/design/pages/build_backtest.py"
 """
@@ -26,8 +24,8 @@ build = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build)
 
 HERE = pathlib.Path(__file__).parent
-SITE = "https://sidekick..org"
-LEDE = "How early Scout would have sourced a startup."  # user's words, 11-04-26
+SITE = "https://sidekick.example.com"
+LEDE = "How early Scout would have sourced a startup." 
 ANY_COPY = ("Type any startup's name, in Sidekick's portfolio or not. Scout finds its funding announcement, asks you to "
             "confirm its website, then checks public records for an earlier signal.")
 WAIT_COPY = ("A deal is backtested once a reputable report puts Sidekick in its round: that report's date is the date "
@@ -160,7 +158,7 @@ def rail(items, score):
 def score(wins, misses, waiting, misses_shown=True):
     tried = len(wins) + len(misses)
     leads = [r["lead"] for r in wins]
-    # C, the pick, shows only wins (user, 11-04-26: remove No Earlier Signal; Courtside 10-14-26: no "Found first"
+    # C shows only wins (no No Earlier Signal row, and no "Found first"
     # or "none" counts on the Scorecard): just the leads
     if not misses_shown:
         return [(f"{round(median(leads))} d", "Median Days Early"), (f"{max(leads)} d", "Longest Lead")] if leads else []

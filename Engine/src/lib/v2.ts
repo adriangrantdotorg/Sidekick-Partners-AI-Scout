@@ -4,7 +4,7 @@ import type { Round } from "@/db/schema";
 import { fmtMoney, STAGE_LABEL } from "./format";
 import { firm } from "@/firm";
 
-/** Scout never recommends a company that has raised this much or more in total (user, 10-26-26). */
+/** Scout never recommends a company that has raised this much or more in total. */
 export const CAP = firm.thesis.capUsd;
 
 /** Funds Raised ranges for the filters, the last one up to the firm's cap. A range with no companies is never offered. */
@@ -17,7 +17,7 @@ export function bucketOf(total: number | null | undefined): number {
 }
 
 /** The Funds Raised menu (Pipeline and Today's On the Radar): each range, plus Under $5M, which takes the two ranges
- *  under $5M together (user, 11-10-26). Unknown is a startup with no amount on record, never counted under $5M. */
+ *  under $5M together. Unknown is a startup with no amount on record, never counted under $5M. */
 export const UNDER_5M = "lt5";
 export const FUNDS_OPTS: [string, string][] = [["0", BUCKETS[0]], ["1", BUCKETS[1]], [UNDER_5M, "Under $5M"], ["2", BUCKETS[2]], ["3", BUCKETS[3]]];
 export const fundsLabel = (v: string) => FUNDS_OPTS.find(([k]) => k === v)?.[1] || "All";
@@ -32,7 +32,7 @@ export function inFunds(bucket: number, v: string): boolean {
 export const standInWhat = (area: string) => `A new ${area || "consumer"} company`;
 const STAND_IN = /^A new [\w-]+ company\b/;
 /** Details = the line the startup's row shows says what it does: not the stand-in "A new Gaming company, inside the
- *  thesis; raised $500K" (user, 11-10-26: a website alone is no details; Arcustin Games had one and showed only that
+ *  thesis; raised $500K" (a website alone is no details; Arcustin Games had one and showed only that
  *  line), and at least three words of its own before ", inside the thesis" or the raise (a scraped page title
  *  "Homepage", or the name again, "Nineteen Films", says nothing). Pass the exact line the row shows. */
 export function hasDetails(line: string): boolean {

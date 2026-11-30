@@ -10,15 +10,15 @@ import { deckPrompt, deckSchema } from "./deck-read";
 import type { DeckInput } from "./deck";
 
 // Every model is on AI Gateway's free tier, so the $5 monthly credit pays for them. No Claude model is on the free
-// tier: memo drafts moved from Claude Sonnet 4.5 to GPT-5 (user, 10-26-26). A guard test keeps them on the list.
+// tier: memo drafts moved from Claude Sonnet 4.5 to GPT-5. A guard test keeps them on the list.
 // The thesis check runs on GPT-5 mini: 24 of 24 right on the 12 known cases, where Flash-Lite missed 4 or 5 (10-26-26).
 export const MODELS = { writer: "openai/gpt-5", checker: "openai/gpt-5-mini", worker: "google/gemini-2.5-flash-lite" };
 
-/** Daily caps, so the free $5 a month can never run out mid-month (user, 10-26-26): at most 4 memo drafts a day
+/** Daily caps, so the free $5 a month can never run out mid-month: at most 4 memo drafts a day
  *  (measured $0.031 each: at most $3.84 a month) and 60 thesis checks (measured $0.0004 each, counted at $0.0005: at
  *  most $0.93 a month). Together under $5 even on a month that hits both caps every day. */
 export const CAPS = { memoDailyCap: 4, thesisCheckDailyCap: 60, launchChecks: 300 };
-/** The launch run (user, 10-26-26: every card checked the day the live site ships, not spread over days) may go
+/** The launch run may go
  *  `launchChecks` past the daily cap on one day a month: still under $5 when every other cap is hit too. */
 /** The free tier allows 5 calls a minute per model; the checks keep a gap so a long run never hits the limit. */
 export const CHECK_GAP_MS = 12_500;

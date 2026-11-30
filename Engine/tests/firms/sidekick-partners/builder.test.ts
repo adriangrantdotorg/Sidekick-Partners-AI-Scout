@@ -1,4 +1,4 @@
-// A stranger's copy credits no one (user, 11-05-26: "credit only my site"). The builder lives in the firm's
+// A stranger's copy credits no one. The builder lives in the firm's
 // brand/builder.json, which the public copy leaves out; here that file is empty, as in the public copy, and nothing
 // on the pages may name a person or link to one. Sidekick's own site, with the file, is checked in remove-rename.test.ts.
 import { describe, it, expect, vi } from "vitest";

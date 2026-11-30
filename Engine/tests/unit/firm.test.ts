@@ -24,7 +24,7 @@ describe("every firm answers every switch", () => {
     });
 });
 
-// user, 11-03-26: the Deck Screen came off Sidekick "as incomplete … if in the future we decide to 'activate' that
+// the Deck Screen came off Sidekick "as incomplete … if in the future we decide to 'activate' that
 // plugin, we'll know from this note". Turning on an incomplete feature fails here, with its note as the message.
 describe("an incomplete feature stays off until it is finished (src/firm/features.ts, INCOMPLETE)", () => {
   for (const id of ids)
@@ -138,7 +138,7 @@ describe("Engine names no firm", () => {
   });
 });
 
-describe("Scout never speaks to an outside party as someone it is not (user, 10-31-26)", () => {
+describe("Scout never speaks to an outside party as someone it is not", () => {
   // no real address sits in the code (it is public): the SEC contact is the installer's own deploy setting; only the
   // reserved example domains appear, in a hint
   const APPROVED = (e: string) => /@example\.(com|org|net)$/.test(e);
@@ -186,7 +186,7 @@ describe("a firm whose live site deploys elsewhere", () => {
   });
 });
 
-describe("VC Scout stays apart from the old Courtside repo on this Mac (user, 10-31-26)", () => {
+describe("VC Scout stays apart from the old Courtside repo on this Mac", () => {
   it("its scripts never use the old repo's progress folder or ports, and launch refuses a firm whose site lives elsewhere", async () => {
     const { progressDir, PORTS, liveElsewhere } = await import("../../firm.config.mjs");
     expect(progressDir("x", "/h")).toBe("/h/.vc-scout/x");
@@ -206,7 +206,7 @@ describe("VC Scout stays apart from the old Courtside repo on this Mac (user, 10
   });
 });
 
-// user, 11-03-26: "ensure that light and dark modes also ship with new firms". A firm with a theme of its own draws
+// "ensure that light and dark modes also ship with new firms". A firm with a theme of its own draws
 // both looks: rules for html[data-theme="dark"] of its own (Engine's defaults cover a firm with no theme.css).
 describe("every firm ships a light and a dark look", () => {
   for (const id of ids) {

@@ -1,10 +1,10 @@
-"""Demo signal round (11-12-26): four ways to say "this is a demo" above the fold on the Today page.
+"""Demo signal round: four ways to say "this is a demo" above the fold on the Today page.
 
-Each option is the BARE live homepage with one change (taste-profile: a part of a site page is shown on the real page,
-one page per option). The page is the live Today page cut 11-12-26 as the browser draws it (assets/today-live.html,
+Each option is the BARE live homepage with one change (a part of a site page is shown on the real page,
+one page per option). The page is the live Today page cut as the browser draws it (assets/today-live.html,
 scripts stripped) with the live stylesheets saved beside it (assets/site-*.css), so only the demo signal differs.
 
-The same file runs in both repos; the folder it sits in picks the site:
+The same file serves two sites; the folder it sits in picks the site:
   Courtside: design/demo-signal/build.py                   -> A-today.html … D-today.html
   Sidekick:  Sidekick Partners/design/demo-signal/build.py -> A-today.html … D-today.html
 Re-cut the live page:  python3 build.py --recut
@@ -20,7 +20,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SIDEKICK = "VC Scout" in str(HERE)
 
 SITE = {
-    "url": "https://sidekick..org/" if SIDEKICK else "https://courtside-ventures-scout.vercel.app/",
+    "url": "https://sidekick.example.org/" if SIDEKICK else "https://courtside-ventures-scout.vercel.app/",
     "firm": "Sidekick Partners" if SIDEKICK else "Courtside Ventures",
     "project": "VC Scout (Sidekick)" if SIDEKICK else "Courtside Ventures Scout",
 }
@@ -29,9 +29,9 @@ SNAP = HERE / "assets" / "today-live.html"
 
 
 def recut():
-    """The live page as the browser draws it (live times filled in), dark like user's Mac, then scripts stripped."""
-    pw = pathlib.Path("~/Development/VC Scout/Engine") if SIDEKICK else \
-        pathlib.Path("~/Development/Courtside Ventures - Scout")
+    """The live page as the browser draws it (live times filled in), in dark mode, then scripts stripped."""
+    pw = pathlib.Path("/path/to/your/Engine") if SIDEKICK else \
+        pathlib.Path("/path/to/your/scout")
     s = subprocess.run(["node", str(HERE / "render.mjs"), SITE["url"]], cwd=pw, capture_output=True, text=True,
                        check=True, timeout=120).stdout
     if "Security Checkpoint" in s or len(s) < 30000:
@@ -45,7 +45,7 @@ def recut():
 
 def localize(s):
     """Live stylesheets saved beside the pages; every other root-relative address points at the live site."""
-    # the live stylesheets, saved beside the pages: a page drawn from file:// lost them mid-session (11-12-26)
+    # the live stylesheets, saved beside the pages: a page drawn from file:// can lose them mid-session
     root = SITE["url"].rstrip("/")
     for n, href in enumerate(dict.fromkeys(re.findall(r'href="(/_next/static/[^"]+\.css)"', s))):
         css = subprocess.run(["curl", "-sf", root + href], capture_output=True, text=True, check=True).stdout
@@ -149,7 +149,7 @@ OPTIONS = [
                               "ux": {"attention_cue": "stamp", "detail": "terse"}}},
 ]
 
-# ---- round 2 (11-12-26): he picked A, the Logo Badge, "but both the demo and the live have a dot" ----------------
+# ---- round 2: A, the Logo Badge, without its dot, since the Live badge already has one ----------------
 # Three dot-free takes on the same badge, in the same place; the narrow and phone rules of A_CSS still apply.
 R2_CSS = {
     "A1": "",
@@ -207,7 +207,7 @@ def apply(s, opt):
         s = s.replace(a, strip + a)
     elif oid == "C":
         s = s.replace("</body>", '<div class="dm-rim" aria-hidden="true"></div><div class="dm-tab" role="note">'
-                                 f'<b>Demo</b><span>Independent Demo by the user</span></div></body>')
+                                 f'<b>Demo</b><span>Independent Demo</span></div></body>')
     elif oid == "D":
         a = '<span class="big">Scout</span>'
         assert s.count(a) == 1
@@ -247,7 +247,7 @@ def build_round(options, man):
             assert json.loads(mj)
             s = s.replace("</body>", f'<script type="application/json" id="variation-manifest">{mj}</script></body>')
         assert not re.search(r"<script(?![^>]*application/json)", s), "a live script survived"
-        # nothing added above the site's own header (taste-profile: bare pages)
+        # nothing added above the site's own header (bare pages)
         body = s[s.find("<body"):s.find('<header class="top">')]
         assert "dm-" not in body, f"{opt['id']}: something sits above the header"
         out = HERE / f"{opt['id']}-today.html"

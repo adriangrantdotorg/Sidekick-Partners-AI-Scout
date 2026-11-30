@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The company page and the Pipeline, four ways each (user, 11-02-26, after his review note Throwaway/Sidekick Scout
-Feedback.md: "incorporate feedback then show me 4 variations of company pages and 4 variations of pipeline pages").
+"""The company page and the Pipeline, four ways each, after a design review asked for four variations of each page.
 
 Every option is a bare page in the site's own chrome: the top bar, ticker, footer and stylesheet are cut from the
 running test site (with the review's fixes in), and the test site's made-up startups fill them (Crownwell for the

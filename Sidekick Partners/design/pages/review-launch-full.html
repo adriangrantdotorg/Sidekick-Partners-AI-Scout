@@ -113,7 +113,7 @@ html[data-motion="off"] body::before, html[data-motion="off"] body::after { anim
 .dd .menu a { font:600 16px/1.2 var(--font-body); text-transform:none; letter-spacing:0; }
 .chip { font:600 15px/1 var(--font-body); text-transform:none; letter-spacing:0; border-radius:4px; }
 .ticker .lbl { background:var(--brass); color:#10261f; }
-/* the Live label (user, 11-02-26, round 8's A: "use R8-A-today.html for live label"): a mint dot that breathes on
+/* the Live label: a mint dot that breathes on
    the brass tab, Live in Source Sans 3 bold, names fading in from under it. Its glow is mint: Engine's white glow,
    made for a red tab, vanished on the brass and read as a dead dot. */
 .ticker .lbl { padding:0 18px; gap:10px; font:700 15px/1 var(--font-body); }
@@ -331,7 +331,7 @@ body * { text-transform:none !important; letter-spacing:normal !important; }
 .x-meta > * { background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important; font:600 17px/1.5 var(--font-body) !important; color:var(--text-2) !important; }
 .x-meta > .x-area:first-child { color:var(--forest) !important; }
 .x-meta > .x-inv { color:#7a5a1c !important; }
-/* anything Scout states from a source links to it, and looks like a link (user, 11-02-26) */
+/* anything Scout states from a source links to it, and looks like a link */
 .x-sec a[href^="http"]:not([class]), .sec a[href^="http"]:not([class]), .x-deal a[href^="http"]:not([class]), .x-rounds a[href^="http"]:not([class]), .x-already a, .x-exitnote a, .x-uefyi a, .x-acqt td a:not([class]), .x-deal a[href^="#"]:not([class]) {
   color:#7a5a1c !important; text-decoration:underline dotted 1px; text-underline-offset:3px; }
 .note-h { font:600 15px/1.2 var(--font-body); color:var(--text-3); }
@@ -439,7 +439,7 @@ function stepRows(p) {
     const state = p && p.done ? "done" : n < cur ? "done" : n === cur ? "now" : "todo";
     const d = p && p.durations ? p.durations[n] : undefined;
     let label = name;
-    // the address appears only once the launch is done, together with the Open Scout button (user, 10-14-26)
+    // the address appears only once the launch is done, together with the Open Scout button
     if (n === STEPS.length - 1 && p && p.done && p.liveUrl) label = name + " · live at " + p.liveUrl.replace(/^https?:\/\//, "");
     const time = state === "done" && typeof d === "number" ? clock(d) : state === "now" ? "about " + BUDGETS[i] + " min" : "about " + BUDGETS[i] + " min";
     return { n, num: String(n).padStart(2, "0"), name: label, state, time, mark: state === "done" ? "✓" : state === "now" ? "→" : "·" };
@@ -473,7 +473,7 @@ function render(){
   var rows = stepRows(p), els = document.getElementById("list").children;
   for (var j=0;j<rows.length;j++){ var r = rows[j], e = els[j], cls = "pg-row " + r.state; if (e.className !== cls) e.className = cls;
     set(e.children[0], r.mark); set(e.children[2], r.name); set(e.children[3], r.time); }
-  /* the address shows only with the Open Scout button, once the launch is done (user, 10-14-26): before that it is not a site yet */
+  /* the address shows only with the Open Scout button, once the launch is done: before that it is not a site yet */
   var card = document.getElementById("doneCard"), btn = document.getElementById("openBtn");
   var ready = !!(p.done && p.liveUrl);
   if (card.hidden === ready) card.hidden = !ready;

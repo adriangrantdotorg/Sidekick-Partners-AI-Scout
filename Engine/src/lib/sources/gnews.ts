@@ -4,7 +4,7 @@
 // a signature that its `batchexecute` call trades for the address (7 of 7 resolved that day). That call is not an
 // official API: when it stops working, Settings › Sources turns "google-news-links" red and the Proof Finder's other
 // sources (the startup's own site, the news sites' own search) still work.
-// Every link is opened once (user, 11-04-26: "open each link once"): the answer is remembered in the cache table, and
+// Every link is opened once: the answer is remembered in the cache table, and
 // the News Links sweep (src/lib/jobs/links.ts) puts the article's address in every place the link is stored.
 import { and, inArray, sql } from "drizzle-orm";
 import { db, hasDb, schema as S } from "@/db";

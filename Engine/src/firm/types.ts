@@ -254,7 +254,7 @@ export type FirmUnitEconomics = {
 /** One line of the Deck Screen's screen: its Title Case label and what it asks, shown while the deck is read. */
 export type DeckCheck = { key: string; label: string; asks: string };
 
-/** A Deck Screen result. Shown once and never saved (user, 10-30-26), except the firm's one sample deck. */
+/** A Deck Screen result. Shown once and never saved, except the firm's one sample deck. */
 /** How well the deck backs a check (the Status Table, user's pick, R9): each word is defined above the table. */
 export type DeckStatus = "shown" | "partial" | "claimed" | "absent";
 /** How hard the startup is to copy, on the four-step Moat Strength meter. */
@@ -303,21 +303,21 @@ export type FirmBrand = {
   /** The browser bar's color on phones. */
   themeColor?: string;
   /** The look a page draws before it knows the viewer's device setting (no script yet): "light" or "dark" (the default).
-   *  Every firm ships both looks (user, 11-03-26: "ensure that light and dark modes also ship with new firms"); there
+   *  Every firm ships both looks; there
    *  is no one-look firm any more, and tests/unit/firm.test.ts fails on a theme with no dark look. */
   defaultLook?: "light" | "dark";
   /** The Pipeline's list: a row per startup with its picture (the default), or the Fit Table: one table line per
-   *  startup with its fit bar, found date, latest signal and funds (Sidekick, user 11-02-26: "use this pipeline"). */
+   *  startup with its fit bar, found date, latest signal and funds. */
   pipeline?: "rows" | "table";
   /** The Co-Investors page: a table of recent deals and a card per fund (the default), or one timeline of deals, newest
-   *  first, news and shared rounds together (Sidekick, user 11-03-26, picking round 1's C: "use that version"). */
+   *  first, news and shared rounds together. */
   coInvestors?: "table" | "timeline";
   /** The top of a company page: the fit and funds panels beside the picture (the default), or a cover: the picture
-   *  across the card with the name, what it does and the tags on it (Sidekick, user 11-02-26: "use this version"). */
+   *  across the card with the name, what it does and the tags on it. */
   dealSheet?: "panels" | "cover";
   /** The Trends page: a card per trend with its action bar (the default), or two columns: the story on the left with
    *  Find Startups in This Trend and See the N Stories as labeled buttons, the mentions, sparkline, outlets and Track on
-   *  the right (Sidekick, user 11-04-26: round 1's B, then round 2's A, "use this version"). */
+   *  the right. */
   trends?: "cards" | "columns";
   /** Startup logos (their file addresses, as Brand Sky found them) drawn white with a soft shadow on their picture.
    *  One logo at a time, picked by eye, never a rule for every dark logo (Sidekick, user 11-06-26, Trepo: "a one-time
@@ -341,7 +341,7 @@ export type CheckedFact = {
   date?: string;
 };
 
-/** A startup the team added by hand with details checked against their sources (user, 11-11-26: "ensure all their
+/** A startup the team added by hand with details checked against their sources ("ensure all their
  *  key details are filled out"). It gets its card from these, tracked, with no funding-story search and no AI Thesis
  *  Check (src/lib/jobs/team-picks.ts); its page lists `facts` under Key Facts. */
 export type CheckedDetails = {
@@ -378,7 +378,7 @@ export type FirmProfile = {
   aliases?: string[];
   /** The site's name in titles, Slack and the header: "Courtside Ventures Scout". */
   product: string;
-  /** Words after the product in every browser tab and link preview title: "(DEMO)" (user, 11-12-26: "all page titles
+  /** Words after the product in every browser tab and link preview title: "(DEMO)" ("all page titles
    *  should have (DEMO) at the end of the name of the site to communicate its a demo"). Leave out for none. The header
    *  keeps the bare product. */
   titleTag?: string;

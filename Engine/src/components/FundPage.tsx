@@ -48,7 +48,7 @@ export async function FundPage({ kind }: { kind: "neighborhood" | "synergistic" 
       ) : (
       <>
       <div className="list" id="fund-feed">
-        {/* two sections, each named for what it holds (user, 11-04-26: "what is the difference between these two
+        {/* two sections, each named for what it holds ("what is the difference between these two
             sections?"): the deals these funds just did, then the funds themselves */}
         <div className="h">
           <h2>Their Latest Deals</h2>
@@ -58,7 +58,7 @@ export async function FundPage({ kind }: { kind: "neighborhood" | "synergistic" 
         {!items.length && <p className="empty">No new items from these funds in the last two weeks. The fund watch runs every morning.</p>}
       </div>
       <section className="list" aria-label="The funds">
-        {/* no PitchBook, X and LinkedIn chip or line here (user, 11-04-26: "remove"); Phase II still lists them */}
+        {/* no PitchBook, X and LinkedIn chip or line here; Phase II still lists them */}
         <div className="h">
           <h2>{nb ? "Co-Investors" : "The Funds Scout Watches"}</h2>
           {!nb && <span className="x-count">({funds.length} Funds, Each in One of {possessive(firm.short)} Industries)</span>}

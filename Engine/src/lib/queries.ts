@@ -128,7 +128,7 @@ export async function voteCounts(keys: string[]): Promise<Record<string, number>
 type CoRow = typeof S.companies.$inferSelect;
 
 /** What Scout recommends: a startup (not a blog, a big company's product or a placeholder), not a duplicate card,
- *  and under the $15M cap (user, 10-26-26). Sponsor Radar and the other context pages are not limited. */
+ *  and under the $15M cap. Sponsor Radar and the other context pages are not limited. */
 export const recommendable = () => sql`${S.companies.notStartup} is null and ${S.companies.mergedInto} is null and coalesce(${S.companies.totalRaised}, ${S.companies.amount}, 0) < ${CAP}`;
 
 export async function companyCards(where: "thesis" | "recommend" | "all" | number[], limit?: number): Promise<CompanyCard[]> {
@@ -266,7 +266,7 @@ export async function companyById(id: number) {
       : Promise.resolve([]),
     db().select().from(S.portfolio).orderBy(asc(S.portfolio.name)),
   ]);
-  // a startup the team added names the portfolio company it resembles: that one comes first (user, 11-11-26: Tip Top,
+  // a startup the team added names the portfolio company it resembles: that one comes first (Tip Top,
   // "similar to their investment in Slrrrp")
   const like = pickFor(c)?.details?.like;
   const nearby = near
@@ -548,7 +548,7 @@ export async function fundFeed(kind: "neighborhood" | "synergistic", limit = 60)
   const cmap = new Map(cos.map((c) => [c.name.toLowerCase(), c]));
   // broad funds only show deals inside the thesis; duplicate headlines collapse per company into ONE row, shown under
   // the fund the story names (a proven row beats a possible one), and the row answers to every collapsed deal's
-  // address, so a link to any of them lands on it (user, 11-05-26: the ticker's Silas Capital deal opened the page
+  // address, so a link to any of them lands on it (the ticker's Silas Capital deal opened the page
   // at the top: the row shown was Imaginary Ventures', a possible match for the same startup)
   const groups = new Map<string, typeof items>();
   for (const it of items) {
@@ -576,7 +576,7 @@ export async function fundFeed(kind: "neighborhood" | "synergistic", limit = 60)
     });
   }
   const top = kept.slice(0, limit);
-  // a deal names its startup: one Scout knows takes that startup's vote (user, 11-05-26: "startup votes only")
+  // a deal names its startup: one Scout knows takes that startup's vote
   const withCo = top.map((i) => {
     const c = i.company ? cmap.get(i.company.toLowerCase()) : undefined;
     return { i, c, companyId: i.companyId ?? c?.id ?? null };

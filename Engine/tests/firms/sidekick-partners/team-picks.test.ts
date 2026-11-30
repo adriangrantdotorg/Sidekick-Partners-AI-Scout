@@ -1,4 +1,4 @@
-// Startups the team added by hand with checked details (user, 11-11-26: "add the below companies to the sidekick
+// Startups the team added by hand with checked details ("add the below companies to the sidekick
 // scout … ensure all their key details are filled out (description, logo, etc). find revenue estimates"): Tip Top
 // Proper Cocktails and Kaizntree. Each gets its card from Sidekick's library.ts, tracked, with no AI check, and its page
 // lists every fact with the source that states it.
@@ -114,7 +114,7 @@ describe("the company page shows Key Facts", () => {
   });
 });
 
-describe("a ship puts them on the site at once (user, 11-11-26: \"i want these companies live asap\")", () => {
+describe("a ship puts them on the site at once", () => {
   it("the deploy script adds them before the build, and a failure never stops the deploy", () => {
     const sh = readFileSync("scripts/update.sh", "utf8");
     const add = sh.indexOf("npx tsx scripts/team-picks.ts");

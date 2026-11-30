@@ -1,12 +1,12 @@
-// The screen review (user, 11-02-26: "let me see this"): the moving parts nobody had shown him, each on the real page
+// The screen review: the page's moving parts, each on the real page
 // in a state the browser tests never reach. It drives the test site on the review copy of the data
 // (Engine/tests/firms/sidekick-partners/e2e/review-fixture.ts) and saves each page as the browser drew it, bare, with
 // the site's own stylesheet beside it: review-trends.html (the sparklines draw in, again every 4 s), review-deck-reading.html
 // (a deck halfway through its read), review-launch.html (the launch progress page).
-// Scout ignores the Mac's Reduce Motion (Courtside's rule, 10-14-26; user's Mac has it on), so these pages move for
-// him as the site does. The sparkline's glow was his call (11-03-26: "mint glow"): review-trends-glow.html is the one he
-// picked, review-trends-clean.html the one he passed on, review-trends.html as it was (a dark shadow, faint on cream).
-// The Deck Screen's reading step is captured only while the Deck Screen is on (off for Sidekick since 11-03-26).
+// Scout ignores the system's Reduce Motion setting, so these pages move as the site does. The sparkline's glow has two
+// candidates: review-trends-glow.html (a mint glow) and review-trends-clean.html (no glow); review-trends.html shows it
+// as it was (a dark shadow, faint on cream).
+// The Deck Screen's reading step is captured only while the Deck Screen is on.
 // Run from Engine/, with the test site on the review copy on :4702:
 //   node "../Sidekick Partners/design/pages/capture_states.mjs"
 import { createRequire } from "node:module";
@@ -18,7 +18,7 @@ const { chromium } = require("@playwright/test");
 const SITE = "http://localhost:4702";
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 
-// a one-shot animation replays, so the drawing-in can be watched more than once (taste-profile: one-shots replay)
+// a one-shot animation replays, so the drawing-in can be watched more than once
 const REPLAY = `<script>setInterval(() => { for (const a of document.getAnimations()) if (a.animationName === "draw") { a.cancel(); a.play(); } }, 4000);</script>`;
 
 async function bare(page, name, extra = "") {

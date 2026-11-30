@@ -1,7 +1,7 @@
-// The Proof Finder (VC Scout Plan step 13b, user 11-04-26): the round a firm joined, proven by a reputable page that
+// The Proof Finder: the round a firm joined, proven by a reputable page that
 // names the company, the firm and the round. Any reputable page counts: the startup's own release, a wire service, a
 // news site (user: "If a reputable source also mentioned the round with the investor and company, that should also
-// count"), and investor directories (user, 11-04-26: "these should of course count"). Scout reads no directory by
+// count"), and investor directories. Scout reads no directory by
 // itself: Crunchbase, PitchBook, OpenVC and Dealroom answer scripts with 403, and CB Insights' robots.txt asks them
 // to stay off its investor pages; a directory link that reaches Scout another way (the fund list, a search) counts. Searches use the firm's name only, never its partners'
 // (user: "the firm name almost always is" included). Each source is tried in order and its hit rate is kept for

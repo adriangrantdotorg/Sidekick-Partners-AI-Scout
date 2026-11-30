@@ -92,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         off={!!why}
       />
       {acq?.invested && <BuyerInvested company={c.name} buyer={acq.invested} />}
-      {/* a startup the team added: each fact with the source that states it (user, 11-11-26: "find revenue
+      {/* a startup the team added: each fact with the source that states it ("find revenue
           estimates (and any other key details you can where relevant)") */}
       {checked && checked.facts.length > 0 && (
         <section className="x-rounds x-keyfacts" aria-label="Key Facts">
@@ -131,7 +131,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </section>
       )}
       <UnitEconomicsPanel rows={ue} heading={ueHeading(c.thesisArea)} fyi={ueFyi(c.thesisArea, `${c.name} ${d.row.description || ""}`)} />
-      {/* no section when the industry has no buyer with a deal loaded (user, 11-04-26: an empty box read as a gap) */}
+      {/* no section when the industry has no buyer with a deal loaded */}
       {acq && c.thesisArea && acq.buyers.length > 0 && <LikelyAcquirersPanel area={c.thesisArea} buyers={acq.buyers} also={acq.also} notes={acq.notes} />}
       {rounds.length > 0 && (
         <section className="x-rounds" aria-label="Funds Raised History">
@@ -175,7 +175,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </div>
         </section>
       )}
-      {/* an add-on, never a step: Scout scores without a deck (user, 11-02-26), so the drop area sits after the facts */}
+      {/* an add-on, never a step: Scout scores without a deck, so the drop area sits after the facts */}
       {on("deckScreen") && (
         <section className="x-sec" aria-label="Deck Screen" id="deck-screen">
           <div className="x-sech">

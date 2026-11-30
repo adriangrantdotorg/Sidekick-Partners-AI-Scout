@@ -1,7 +1,7 @@
 # Example Firm · Notes
 
 The blank profile to copy for a new firm. Nothing here is live or deployed. How to start
-a firm from it: the "Another Firm" section of the repo's README.
+a firm from it: this folder's `CLAUDE.md`.
 
 ## What a real firm's NOTES.md holds
 
@@ -17,5 +17,6 @@ Copy this section's list into the new firm's `NOTES.md` and fill it at its launc
 
 ## Before its first launch
 
-- Every moving part answered in `effects`.
+- A responsive framework comes first: choose which one before the first build.
+- Its design round, screen review and every moving part answered in `effects`.
 - No seed yet: its first launch starts from its profile, then `npm run seed:export` writes its own.

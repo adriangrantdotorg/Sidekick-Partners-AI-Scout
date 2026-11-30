@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { HOME } from "./pages";
 
-// The Tracking page (user's pick A, 10-14-26) and the two nav fixes from the same note.
+// The Tracking page and the two nav fixes from the same note.
 
 test("Tracking replaces Alerts and People in the menu, and the old addresses land on their tab", async ({ page }) => {
   await page.goto(HOME);
@@ -68,7 +68,7 @@ test("a new person and a new rule appear at once, with the tab counts moving", a
 });
 
 
-// user, 11-03-26: "I tracked a company, then went to the tracking page. I had to hit refresh to see that company
+// "I tracked a company, then went to the tracking page. I had to hit refresh to see that company
 // added to the page." The browser kept its copy of Tracking from before; every save now drops those copies.
 test("a startup tracked on its page shows on Tracking at once, with no reload", async ({ page }) => {
   test.skip(!!process.env.LIVE_URL, "writes run locally only");

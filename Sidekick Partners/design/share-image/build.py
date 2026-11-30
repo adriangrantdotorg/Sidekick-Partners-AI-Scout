@@ -1,8 +1,8 @@
-"""Sidekick Partners AI Scout's share image (og:image), Plan step 13, 11-03-26.
+"""Sidekick Partners AI Scout's share image (og:image).
 
 LinkedIn draws a link's picture at 1.91:1 (1200 x 627). Each option is a full page at that size, rendered at 2x with
-WebKit (~/.local/bin/webshot, never Chrome) to <id>.png beside this file; variations.html shows every option full size,
-in a LinkedIn message (552px) and in the phone feed (343px). Reference: Courtside Scout's design/share-image/build.py.
+WebKit (a headless WebKit screenshot tool, `webshot`, expected at ~/.local/bin/webshot) to <id>.png beside this file; variations.html shows every option full size,
+in a LinkedIn message (552px) and in the phone feed (343px).
 
     python3 "Sidekick Partners/design/share-image/build.py"
 
@@ -31,12 +31,12 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700"
 # Real words only: the site's own name, its share description (brand/share-preview.md) and its footer line.
 TITLE = "Sidekick Partners AI Scout"
 LINE = "Sourcing Seed and Series A startups in Sidekick Partners' five industries, every fact&nbsp;sourced."
-BY = "An independent prototype by the user"
+BY = "An independent prototype"
 INDUSTRIES = ["Premium Consumer Brands", "Consumer Health", "E-Commerce Software", "Vertical SaaS + Embedded Payments",
               "Tech-Enabled Roll-Ups + AI Services"]
-DOMAIN = "sidekick..org"
-ALT = "Sidekick Partners AI Scout, an independent prototype by the user for sourcing Seed and Series A startups."
-PICK = "A2"  # user, 11-03-26, on A: "do a version where its just this"
+DOMAIN = "sidekick.example.org"
+ALT = "Sidekick Partners AI Scout, an independent prototype for sourcing Seed and Series A startups."
+PICK = "A2" 
 
 FOREST, MINT, NIGHT, FLOOR, CREAM, BRASS, INK = "#1b5d4a", "#30e1ae", "#0f1f1e", "#05211a", "#f6f1e4", "#c9a45c", "#1d2622"
 
@@ -97,7 +97,7 @@ body{{background:radial-gradient(80% 120% at 50% 110%,#123b31 0%,{NIGHT} 58%)}}
     return page(css, body)
 
 
-# ---------- A2 · Logo Only: A with nothing but the logo (user, 11-03-26: "do a version where its just this") ----------
+# ---------- A2 · Logo Only: A with nothing but the logo ----------
 def a2():
     css = f"""
 body{{background:radial-gradient(80% 120% at 50% 110%,#123b31 0%,{NIGHT} 58%)}}
@@ -197,7 +197,7 @@ OPTIONS = [
      "tokens": V(bg=NIGHT, accent=[MINT], ornament="edge light", energy="calm", layout="logo only",
                  fonts={"display": "bodoni moda"})},
     {"id": "B", "name": "Product Shot", "fn": b, "tag": "On-Profile",
-     "desc": "The real Today page tilted with a mint edge light, the name big on the left (Courtside's pick, in Sidekick's look). Sample startups until the launch; then the live page.",
+     "desc": "The real Today page tilted with a mint edge light, the name big on the left. Sample startups until the launch; then the live page.",
      "tokens": V(bg=FLOOR, accent=[MINT], ornament="edge light", energy="balanced", layout="product shot",
                  fonts={"display": "bodoni moda", "body": "source sans 3"})},
     {"id": "C", "name": "Boardroom Card", "fn": c, "tag": "On-Profile",
@@ -287,8 +287,7 @@ def main():
     json.loads(re.search(r'id="variation-manifest">(.*?)</script>', out.read_text(), re.S).group(1))
     print("wrote", out)
     if PICK:
-        # the pick as it ships, on the same preview page as the round (user, 11-03-26: "I want to see it on a
-        # preview page like the others"): full size, in a LinkedIn message and in the phone feed
+        # the pick as it ships, on the same preview page as the round: full size, in a LinkedIn message and in the phone feed
         (HERE / "final.html").write_text(gallery(only=PICK))
         print("wrote", HERE / "final.html")
         # The pick ships as a JPEG at 2x (about 0.4 MB) beside the firm's other brand files; Engine copies it in.

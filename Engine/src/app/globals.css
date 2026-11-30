@@ -32,7 +32,7 @@ img { max-width:100%; }
 .sr { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
 /* ---- links: one style everywhere; opt-out by class for controls that are not prose links ---- */
-/* Links: red at rest, the dotted underline only on hover or focus (user, 10-14-26). */
+/* Links: red at rest, the dotted underline only on hover or focus. */
 a { color:var(--red-ink); text-decoration:none; }
 a:hover, a:focus-visible { text-decoration-line:underline; text-decoration-style:dotted; text-decoration-thickness:1px; text-underline-offset:4px; text-decoration-color:var(--red-ink); }
 .onred a { color:#fff; text-decoration-color:rgba(255,255,255,.7); }
@@ -70,7 +70,7 @@ nav a, .ticker a, a.seg, a.btn, a.lane-chip, a.src, a.src2, .evi a, .views a, .b
 .chip { display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 12px; border:1px solid var(--border); border-radius:6px; background:transparent; font:600 12px/1 var(--font-head); letter-spacing:.1em; text-transform:uppercase; color:var(--text-2); white-space:nowrap; cursor:pointer; }
 .chip:hover { color:var(--heading); border-color:var(--text-3); }
 .chip.red { border-color:var(--red); color:var(--red-ink); }
-/* Keycaps never show in the top bar; the tooltip names the key (user, 10-14-26: the hover reveal jumped). */
+/* Keycaps never show in the top bar; the tooltip names the key. */
 .tools .chip .kbd { display:none; }
 .kbd { font:500 12px/1 var(--font-mono); padding:3px 6px; border:1px solid var(--border); border-radius:5px; color:var(--text-3); letter-spacing:0; text-transform:none; }
 .ico { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
@@ -269,7 +269,7 @@ a.pill { color:#fff; text-decoration:none; }
 @media (max-width:600px) { .acts { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 .t1 .row { display:flex; gap:12px; align-items:center; margin:10px 0 0; min-width:0; flex-wrap:wrap; }
 .t1 .row .k { font:600 12px/1 var(--font-head); letter-spacing:.16em; text-transform:uppercase; color:var(--text-3); margin-right:2px; }
-/* Track is the red button; Tracking is green with a check (user's pick A, 10-14-26) */
+/* Track is the red button; Tracking is green with a check */
 .btn.track[aria-pressed="false"] { background:var(--red); color:var(--on-red); border-color:transparent; }
 .btn.track[aria-pressed="true"] { background:#0f6b33; color:#fff; border-color:transparent; }
 .btn.track .ico { stroke:#fff; }
@@ -421,7 +421,7 @@ a.pill { color:#fff; text-decoration:none; }
 .card2 .verdict.n { color:var(--text-2); font-weight:500; }
 /* the round's report in its own words (the Proof Finder, Plan step 13b) */
 .card2 .pq { margin:6px 0 0; font-size:15px; line-height:1.55; color:var(--text-2); font-style:italic; max-width:72ch; }
-/* The Backtest page (round 1's C, Try It First, user 11-04-26): the tool on top, then the deals found first as tiles */
+/* The Backtest page: the tool on top, then the deals found first as tiles */
 .any.bt-top { margin:0 0 30px; padding:26px 28px; border:1px solid color-mix(in srgb, var(--red) 55%, transparent); border-radius:6px; background:var(--elevated); scroll-margin-top:90px; }
 .any.bt-top h2 { font-size:34px; }
 .bt-sec { margin:0 0 30px; scroll-margin-top:90px; }
@@ -751,12 +751,12 @@ table.t tr[hidden] { display:none; }
 [id] { scroll-margin-top:84px; }
 article:target, tr:target, .tile:target, .card2:target, .rowcard:target { box-shadow:inset 3px 0 0 var(--red); }
 /* The item a link landed on, marked by Shell's Landing after an in-app click too (an in-app click never sets :target),
-   wears a tint of the call-to-action color and the edge until the next landing (user, 11-05-26: "with the item
+   wears a tint of the call-to-action color and the edge until the next landing ("with the item
    highlighted somehow to let the user know that this is the item being referenced"). A table row's tint sits on its cells. */
 [data-landed]:is(article, .tile, .card2, .rowcard, .te, li) { box-shadow:inset 3px 0 0 var(--red); background-color:color-mix(in srgb, var(--red) 12%, transparent); }
 tr[data-landed] > td { background-color:color-mix(in srgb, var(--red) 12%, transparent); }
 tr[data-landed] > td:first-child { box-shadow:inset 3px 0 0 var(--red); }
-/* The Spotlight headline is a link and says so at rest (user, 10-14-26) */
+/* The Spotlight headline is a link and says so at rest */
 .band h2 a { color:#fff; text-decoration:underline dotted; text-decoration-color:var(--red-ink); text-underline-offset:6px; }
 .band h2 a:hover, .band h2 a:focus-visible { text-decoration:underline dotted; text-decoration-color:#fff; text-underline-offset:6px; } /* same offset and style: nothing jumps (10-14-26) */
 .cname a:hover, .rowcard h3 a:hover, table.t .fund:hover, table.t .co a:hover { text-decoration:underline dotted; text-decoration-color:var(--red-ink); text-underline-offset:5px; }
@@ -768,7 +768,7 @@ button.p2:hover, button.p2:focus-visible { text-decoration:underline dotted; tex
 .foot .right { margin-left:auto; display:flex; gap:10px 22px; align-items:center; flex-wrap:wrap; }
 /* a footer link never splits ("Phase / II", "View on / GitHub" on a phone; screen review, 11-03-26) */
 .foot .left > *, .foot .right > * { white-space:nowrap; }
-/* View on GitHub (user, 10-30-26: Ghost Chip): the Search chip's look in the top bar, a link with the mark in the footer.
+/* View on GitHub: the Search chip's look in the top bar, a link with the mark in the footer.
    The label shortens to "GitHub" where the other chips drop theirs, and never disappears. */
 a.chip, a.chip:hover, a.chip:focus-visible { text-decoration:none; }
 .gh-mark { width:16px; height:16px; fill:currentColor; flex:none; }
@@ -787,7 +787,7 @@ a.chip, a.chip:hover, a.chip:focus-visible { text-decoration:none; }
 .addhits button:first-child { border-top:0; }
 .addhits button:hover { background:var(--elevated); }
 .addhits small { font:500 12.5px/1.4 var(--font-mono); color:var(--text-3); }
-/* The theme chip's border matches the Search chip; only its sun or moon is red (user, 10-14-26) */
+/* The theme chip's border matches the Search chip; only its sun or moon is red */
 .chip[data-theme-chip] .ico { stroke:var(--red-ink); }
 /* Settings › Slack before the site has a Slack app: the steps in order, each with who does it (11-04-26) */
 .x-slacksetup { display:grid; gap:14px; }

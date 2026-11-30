@@ -56,7 +56,7 @@ export function download(name: string, text: string, type = "text/plain") {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** A list's filters and page written into the address (user, 11-10-26: Back from a startup on the Pipeline's page 3
+/** A list's filters and page written into the address (Back from a startup on the Pipeline's page 3
  *  opened page 1). Each key is set, or removed when empty; other keys and the #hash stay. It REPLACES the address, so a
  *  filter change is never a step Back has to undo, and Next.js's useSearchParams sees it. */
 export function setAddress(keys: Record<string, string>): void {
@@ -71,7 +71,7 @@ export function setAddress(keys: Record<string, string>): void {
   window.history.replaceState(window.history.state, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
 }
 
-// Back returns to the same spot in a list, not only the same page (user, 11-10-26). A list remembers the scroll on
+// Back returns to the same spot in a list, not only the same page. A list remembers the scroll on
 // every click while it is on screen; on its next draw it scrolls back, only when Back or Forward brought it there and
 // the address is the one it remembered (a nav link to the Pipeline still opens at the top).
 let cameBack = false;

@@ -101,7 +101,7 @@ export const unitEconomics: FirmUnitEconomics = {
     ],
   },
   // Consumer Health's references are public companies (Hims, Hinge Health), never startup bars, so a Consumer Health
-  // deck is scored out of 80 and says why (user, 11-02-26: "score it out of 80 and state that it is scored differently")
+  // deck is scored out of 80 and says why
   unscored: { "consumer-health": "Free benchmarks for private Consumer Health companies are still being fine-tuned; they arrive in Phase II." },
   fyi: [
     { areas: ["consumer-brands"], re: /\b(beauty|skin ?care|hair ?care|scalp|cosmetics?|makeup|fragrance|personal care|body ?care)\b/i, text: "XRC Ventures' beauty-investor survey (Q1 2024): $500K-1M sales, 40-50%+ growth, 55-60% gross margin, 30-35% repurchase, LTV:CAC 2.5-3x. Three years old and beauty only: FYI, never scored." },

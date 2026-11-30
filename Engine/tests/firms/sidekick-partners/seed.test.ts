@@ -10,7 +10,7 @@ import * as schema from "@/db/schema";
 import { seedPath, FIRMS } from "../../../firm.config.mjs";
 
 const FILE = seedPath("sidekick-partners");
-// the seed stays in the private repo (user, 11-05-26: the public copy carries none), so these run only where it is
+// the seed stays in the private repo, so these run only where it is
 const HERE = existsSync(FILE);
 const seed = HERE ? JSON.parse(readFileSync(FILE, "utf8")) : {};
 

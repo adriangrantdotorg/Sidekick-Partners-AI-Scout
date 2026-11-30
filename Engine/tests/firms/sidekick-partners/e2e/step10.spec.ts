@@ -9,7 +9,7 @@ import * as mod from "../../../../../Sidekick Partners/profile";
 
 // the profile is an ES module; Playwright's loader can hand it over wrapped once more
 const profile = ((mod as { default: unknown }).default as { default?: FirmProfile }).default ?? ((mod as { default: FirmProfile }).default);
-// The Deck Screen is off and marked incomplete (user, 11-03-26): its tests wait here, skipped, for the day it is
+// The Deck Screen is off and marked incomplete: its tests wait here, skipped, for the day it is
 // finished and turned on (INCOMPLETE in src/firm/features.ts says what it still lacks)
 const DECK = profile.features.deckScreen;
 const DECK_OFF = "the Deck Screen is off for Sidekick and incomplete (INCOMPLETE in src/firm/features.ts)";
@@ -134,7 +134,7 @@ test("Crownwell's page: Buyer Already Invested, Likely Acquirers, the Deck Scree
   await ready(page, href!);
   await expect(page.getByTestId("buyer-invested")).toContainText("Unilever Ventures backed Crownwell, so Unilever leads its likely buyers.");
   await expect(page.locator(".x-deal").getByTestId("buyer-chip")).toHaveText("Buyer Already Invested");
-  // Scout presumes no deck (user, 11-02-26): no Unit Economics, and the Deck Screen is an add-on after the facts
+  // Scout presumes no deck: no Unit Economics, and the Deck Screen is an add-on after the facts
   await expect(page.getByTestId("ue-panel")).toHaveCount(0);
   await expect(page.locator(".x-kpanel.fitp")).not.toContainText("Unit Economics");
   await expect(page.locator(".x-kpanel.fitp a[href='#deck-screen']")).toHaveCount(0);
@@ -256,7 +256,7 @@ test("Deck Screen page: the sample result, a refused read with Try Again, and th
   await expect(page.getByTestId("deck-result")).toContainText("Take the meeting only if");
 });
 
-test("Red Flags read as warnings, worst first, each with where this deck stands (user, 11-02-26)", async ({ page }) => {
+test("Red Flags read as warnings, worst first, each with where this deck stands", async ({ page }) => {
   test.skip(!DECK, DECK_OFF);
   await ready(page, "/deck?sample");
   const flags = page.locator("section[aria-label='Red Flags'] .x-flag");
@@ -270,7 +270,7 @@ test("Red Flags read as warnings, worst first, each with where this deck stands 
   expect(await page.locator("body").innerText()).not.toMatch(/Industry \d/);
 });
 
-test("the Live label glows: a mint dot breathing on the brass tab, Live in Source Sans 3 (user, 11-02-26: round 8's A)", async ({ page }) => {
+test("the Live label glows: a mint dot breathing on the brass tab, Live in Source Sans 3", async ({ page }) => {
   await ready(page, "/");
   const dot = page.locator(".ticker .lbl i");
   const s = await dot.evaluate((e) => ({ anim: getComputedStyle(e).animationName, bg: getComputedStyle(e).backgroundColor }));
@@ -312,7 +312,7 @@ test("Deck Screen: the Status Table, with its four words defined above it, and t
     await expect(table.locator("tbody tr").nth(1)).toContainText("The Numbers");
     await expect(table.locator("tbody tr").nth(1).locator(".x-dst")).toHaveText("Partly Shown");
     await expect(table.locator("tbody tr").nth(1).locator(".fig")).toHaveText("$1.2M ARR");
-    // each status reads apart from the others: its own color, never a "!" (his note on round 7)
+    // each status reads apart from the others: its own color, never a "!"
     const colors = await table.locator(".x-dst").evaluateAll((els) => [...new Set(els.map((e) => getComputedStyle(e).color))]);
     expect(colors.length).toBe(3); // forest for Shown, amber for Partly Shown and Claimed, rust for Not in the Deck
     await expect(result).not.toContainText("!");
@@ -325,7 +325,7 @@ test("Deck Screen: the Status Table, with its four words defined above it, and t
   }
 });
 
-test("only a Deck Screen result says Unit Economics: Scout presumes no deck, and the Deck Screen is an add-on (user, 11-02-26)", async ({ page }) => {
+test("only a Deck Screen result says Unit Economics: Scout presumes no deck, and the Deck Screen is an add-on", async ({ page }) => {
   await ready(page, "/");
   const pages = ["/", "/pipeline", "/settings?s=scoring", ...(DECK ? ["/deck"] : []), "/about", "/tracking"];
   for (const name of ["Crownwell", "Steadfast Health", "Cartwise"]) pages.push((await page.locator(`a[title='Open ${name} in Scout']`).first().getAttribute("href"))!);
@@ -344,7 +344,7 @@ test("only a Deck Screen result says Unit Economics: Scout presumes no deck, and
   await expect(page.getByTestId("ue-panel")).toContainText("Consumer Health");
 });
 
-// user, 11-03-26: "remove the decking screen feature for the sidekick scout and mark the feature as incomplete"
+// "remove the decking screen feature for the sidekick scout and mark the feature as incomplete"
 test("the Deck Screen is gone for Sidekick: no page, no way in, and a dropped PDF does nothing", async ({ page, request }) => {
   test.skip(DECK, "the Deck Screen is on");
   expect((await request.get("/deck")).status()).toBe(404);

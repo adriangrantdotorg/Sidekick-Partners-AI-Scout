@@ -70,9 +70,9 @@ const sidekick: FirmProfile = {
   id: "sidekick-partners",
   name: "Sidekick Partners",
   short: "Sidekick",
-  // the name on screen (user, 10-29-26)
+  // the name on screen
   product: "Sidekick Partners AI Scout",
-  // every tab and link preview says it is a demo (user, 11-12-26)
+  // every tab and link preview says it is a demo
   titleTag: "(DEMO)",
   description:
     "Deal sourcing for Sidekick Partners: Seed and Series A startups in its five industries, every fact linked to its source. An independent demo, not affiliated with Sidekick Partners.",
@@ -88,7 +88,7 @@ const sidekick: FirmProfile = {
     { name: "Eric Hardy", role: "Director of Finance, Sidekick Partners" },
     { name: "Hayden Kim", role: "Investment Associate, Sidekick Partners" },
   ],
-  // the standard names (src/firm/defaults.ts), except the peer funds: Synergistic Funds (user, 11-04-26: "this should
+  // the standard names (src/firm/defaults.ts), except the peer funds: Synergistic Funds ("this should
   // not be named Consumer Funds. It should be called Synergistic Funds"): its 29 funds back all five industries, not
   // only consumer ones (funds.ts)
   names: {
@@ -125,32 +125,32 @@ const sidekick: FirmProfile = {
   brand: {
     fonts: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap",
     logo: { word: "AI SCOUT" },
-    // Trends in two columns with labeled buttons (user, 11-04-26: round 1's B, round 2's A: "use this version")
+    // Trends in two columns with labeled buttons
     trends: "columns",
-    // Trepo's teal wordmark is drawn white on its picture (user, 11-06-26: "Change this logo to white so it looks
+    // Trepo's teal wordmark is drawn white on its picture ("Change this logo to white so it looks
     // better", then "a one-time thing for that specific logo")
     whiteLogos: ["https://hellotrepo.com/media/wordmark.png"],
     themeColor: "#0d2c24",
     // two looks since 11-03-26: the signed-off cream cards are Light (drawn before the viewer's device setting is read),
     // and Dark is round 1's Charcoal and Brass (user: "use this", design/pages/DB-today.html)
     defaultLook: "light",
-    // the Pipeline as a table (user, 11-02-26, picking round 5's D: "use this pipeline")
+    // the Pipeline as a table
     pipeline: "table",
-    // the Co-Investors page as one timeline of deals, newest first (user, 11-03-26, round 1's C: "use that version")
+    // the Co-Investors page as one timeline of deals, newest first
     coInvestors: "timeline",
-    // the top of a company page as a cover (user, 11-02-26, picking round 6's B: "use this version")
+    // the top of a company page as a cover
     dealSheet: "cover",
   },
   // sidekickpartners.com has no newsletter and no memo series; its Shopify blog feed (/blogs/news.atom) is empty and
   // unlinked (checked 10-31-26), so there are no posts to read. No creator or podcast feeds, so no Culture and no
   // Sponsor Radar (Plan section 4). Holdings and Group filers are let in as possible roll-ups (Plan section 2). The
   // three v1 features, Start Here and Copy as Markdown are on (Plan step 10). The Deck Screen is off and marked
-  // incomplete (user, 11-03-26: it "lacks the rigorous 'smell test' VCs need"; INCOMPLETE in Engine/src/firm/features.ts),
-  // and with it the deck benchmarks. Settings has no Phase II or Change Log (user, 11-03-26: "from settings remove").
-  // no Slack (user, 11-04-26: "if You're saying I need to create a Slack application that the users can then access,
+  // incomplete,
+  // and with it the deck benchmarks. Settings has no Phase II or Change Log.
+  // no Slack ("if You're saying I need to create a Slack application that the users can then access,
   // then I want you to remove all mentions of Slack throughout the app"): `slack` off
   features: { firmPosts: false, creatorFeeds: false, culture: false, sponsorRadar: false, rollUpTag: true, unitEconomics: false, likelyAcquirers: true, deckScreen: false, deckBenchmarks: false, startHere: true, copyMarkdown: true, changeLog: false, phaseTwoSettings: false, slack: false },
-  // Every moving part Engine draws, seen in Sidekick's look (Engine/src/firm/effects.ts; user, 11-02-26: "How do we
+  // Every moving part Engine draws, seen in Sidekick's look (Engine/src/firm/effects.ts; "How do we
   // avoid this in the future, especially as we build for other firms?"). `seen` is the design page he saw it move on.
   effects: {
     liveDot: { look: "own", seen: "R8-A-today.html" }, // round 8's A: a mint dot breathing on the brass tab
@@ -158,9 +158,9 @@ const sidekick: FirmProfile = {
     headLine: { look: "off", why: "the signed-off pages (V5-today.html, V5-company.html) have no line under page headings, so the theme hides it" },
     leadCount: { look: "engine", seen: "R8-A-today.html" },
     sky: { look: "engine", seen: "R8-A-today.html" },
-    sparkline: { look: "engine", seen: "review-trends-glow.html" }, // Engine's draw-in, with a mint glow (user, 11-03-26: "mint glow")
+    sparkline: { look: "engine", seen: "review-trends-glow.html" }, // Engine's draw-in, with a mint glow
     readingStep: { look: "off", why: "the Deck Screen is off for Sidekick (features.deckScreen, 11-03-26)" },
-    launchDots: { look: "engine", seen: "review-launch.html" }, // the dot and the current step's bar (user, 11-03-26: "those items look good")
+    launchDots: { look: "engine", seen: "review-launch.html" }, // the dot and the current step's bar
   },
   ai: {
     screenFor:

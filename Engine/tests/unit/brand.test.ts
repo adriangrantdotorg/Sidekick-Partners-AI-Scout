@@ -7,7 +7,7 @@ import { brandFor } from "@/lib/jobs/brand";
 import { transport, resetBackoff } from "@/lib/sources/http";
 import type { Media } from "@/db/schema";
 
-// Brand Sky (user, 10-30-26): the Must See masthead for a startup with no product picture, and it must always work.
+// Brand Sky: the Must See masthead for a startup with no product picture, and it must always work.
 
 const fx = (f: string) => readFileSync(`tests/fixtures/${f}`, "utf8");
 

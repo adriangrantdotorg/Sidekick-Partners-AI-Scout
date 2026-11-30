@@ -90,7 +90,7 @@ export function mainColors(px: Uint8Array | Buffer, max = 2): string[] {
 
 /** Light or dark: the average luminance of an image's opaque pixels. A logo's tone decides whether it reads on the sky. */
 /** A solid tile: nearly every pixel is opaque (Fleety's green "F" square), so recoloring it to one color paints a
- *  blank square (user, 11-03-26: "why is this blank"). A shape on a clear background has many clear pixels. */
+ *  blank square. A shape on a clear background has many clear pixels. */
 export function isSolid(px: Uint8Array | Buffer): boolean {
   let opaque = 0, n = 0;
   for (let i = 3; i < px.length; i += 4) {

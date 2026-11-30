@@ -189,10 +189,10 @@ export function BuyerInvested({ company, buyer }: { company: string; buyer: Acqu
   );
 }
 
-/** The deck drop area's words, everywhere it appears (user, 10-31-26). */
+/** The deck drop area's words, everywhere it appears. */
 export const DROP_WORDS = ["We'll crunch the numbers to see how they align.", "No data is saved on our servers."];
 
-/** The Not Saved notice on a deck being read and on its result (user, 10-30-26). */
+/** The Not Saved notice on a deck being read and on its result. */
 export function NotSaved() {
   return (
     <section className="x-already x-notsaved" aria-label="Not Saved" data-md="skip">

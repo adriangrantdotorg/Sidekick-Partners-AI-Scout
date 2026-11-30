@@ -18,10 +18,10 @@ import { STATUSES, STATUS_LABEL, favicon, AREAS, AREA_LABEL } from "@/lib/format
 import type { CompanyCard } from "@/lib/queries";
 
 // V2 (10-26-26): one row of menus. Funds Raised replaced Stage, Category replaced Status and the area chips.
-// Details replaced Seen (user, 11-10-26); Seen stays for the masthead's New Today link, shown only while set.
+// Details replaced Seen; Seen stays for the masthead's New Today link, shown only while set.
 export type Filters = { q: string; area: string; bucket: string; signal: string; score: string; seen: string; rating: string; play: string; details: string };
 const EMPTY: Filters = { q: "", area: "", bucket: "", signal: "", score: "", seen: "", rating: "", play: "", details: "" };
-/** Each filter's name in the address. Filters, the page and the view live in the address (user, 11-10-26: Back from
+/** Each filter's name in the address. Filters, the page and the view live in the address (Back from
  *  a startup on page 3 opened page 1), so Back, a reload and a shared link all land on the same list. */
 const URL_KEYS: [keyof Filters, string][] = [["q", "q"], ["bucket", "funds"], ["area", "area"], ["score", "min"], ["signal", "signal"], ["seen", "seen"], ["play", "play"], ["details", "details"], ["rating", "rating"]];
 type ParamsLike = { get(k: string): string | null };
@@ -156,7 +156,7 @@ export function PipelineView({ cards, threshold }: { cards: CompanyCard[]; thres
   const shown = useMemo(() => items.filter((c) => matches(c, f, now)), [items, f, now]);
   // a page past the end (an old link, a list that got shorter) shows the last page
   const pg = Math.max(0, Math.min(page, Math.ceil(shown.length / PAGE) - 1));
-  // A dropdown option that would show nothing is not offered (user, 10-14-26); the chosen one always stays.
+  // A dropdown option that would show nothing is not offered; the chosen one always stays.
   const live = (k: keyof Filters, opts: [string, string][]) => opts.filter(([v]) => v === f[k] || items.some((c) => matches(c, { ...f, [k]: v }, now)));
   const active = Object.values(f).some(Boolean);
   const newWeek = items.filter((c) => c.isNew).length;
@@ -446,7 +446,7 @@ function Board({ cards, move }: { cards: CompanyCard[]; move: (c: CompanyCard, s
                 </span>
               </div>
               <div className="foot2">
-                {/* no up/down votes on a Board card (user, 11-03-26: "Remove up/down indicators from all cards") */}
+                {/* no up/down votes on a Board card */}
                 <Signals signals={c.signals.slice(0, 3)} />
               </div>
               <div className="stbtns" role="group" aria-label="Move to">

@@ -183,7 +183,7 @@ export async function enrichCompanies(ctx: Ctx, opts: { ids?: number[]; limit?: 
 
 /** The AI Thesis Check: once per company, a yes/no from the cheap model on whether it is a consumer startup inside
  *  the thesis. A NO keeps it off the recommendations with the reason, in Settings › Hidden Startups (Restore wins).
- *  Skipped when AI is off; today's checks are capped apart from memo drafts. (user, 10-26-26) */
+ *  Skipped when AI is off; today's checks are capped apart from memo drafts. */
 /** Asks AI whether each new card is a consumer startup in the thesis, best scores first. A call every 12.5 s (the free
  *  tier's limit), so the daily run stops with `reserveMs` left for websites and pictures; the rest wait a day. A card past
  *  the $15M cap is never recommended, so it is never checked. */

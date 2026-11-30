@@ -8,7 +8,7 @@ const thesis = (name: string, domain?: string): LibraryPick => ({ name, domain, 
 
 const PORTFOLIO = "https://www.sidekickpartners.com/pages/portfolio-list";
 
-// user, 11-11-26: "add the below companies to the sidekick scout … find revenue estimates". Checked 11-11-26.
+// "add the below companies to the sidekick scout … find revenue estimates". Checked 11-11-26.
 const tipTop: LibraryPick = {
   name: "Tip Top Proper Cocktails",
   domain: "tiptopcocktails.com",
@@ -25,7 +25,7 @@ const tipTop: LibraryPick = {
       source: "BevNET",
       date: "2026-11-05",
     },
-    // user, 11-11-26: "similar to their investment in Slrrrp"
+    // "similar to their investment in Slrrrp"
     like: "Slrrrp",
     // the site's header logo is cream on clear (invisible on a cream card); its own icon, 64 px, beats Google's 32 px copy
     logo: "https://tiptopcocktails.com/cdn/shop/files/favicon.png?v=1647956883",

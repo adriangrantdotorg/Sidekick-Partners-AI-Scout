@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s · ${SITE_TITLE}` },
   description: `Deal sourcing for ${firm.name}: startups, trends, sponsors and funds inside ${firm.short}'s thesis, every fact linked to its source.${BUILDER.name ? ` A demo by ${BUILDER.name}.` : ""}`,
   robots: { index: false, follow: false },
-  // The picture is src/app/opengraph-image.jpg (design/share-image/, user's pick "Product Shot", 10-31-26).
+  // The picture is src/app/opengraph-image.jpg.
   openGraph: { type: "website", siteName: SITE_TITLE, title: SHARE.title, description: SHARE.description, url: "/" },
   twitter: { card: "summary_large_image", title: SHARE.title, description: SHARE.description },
 };

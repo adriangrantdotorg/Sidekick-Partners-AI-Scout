@@ -1,6 +1,5 @@
-"""Co-Investors as a news feed, round 1 (user, 11-03-26: "The purpose of this section is to showcase recent deals done
-by firms they've invested in. This needs to look more like a news feed, sorted with the most recent at the top ... show
-me four variations"). Each option is the LIVE Co-Investors page (its header, filters and look, scripts left out) with
+"""Co-Investors as a news feed, round 1: the section showcases recent deals done by firms the fund has
+invested in, laid out like a news feed with the most recent at the top, in four variations. Each option is the LIVE Co-Investors page (its header, filters and look, scripts left out) with
 the fund cards and the recent-deals table replaced by one feed, newest first: the deals the daily co-investor watch
 found in the news (feed-items.json, from the live database) and the checked rounds the co-investors shared with Sidekick
 (feed-deals.json, from Sidekick Partners/funds.ts).
@@ -15,7 +14,7 @@ import urllib.request
 from datetime import date
 
 HERE = pathlib.Path(__file__).parent
-SITE = "https://sidekick..org"
+SITE = "https://sidekick.example.com"
 AREAS = {"consumer-brands": "Premium Consumer Brands", "consumer-health": "Consumer Health", "ecommerce-software": "E-Commerce Software",
          "vertical-saas": "Vertical SaaS + Embedded Payments", "roll-ups": "Tech-Enabled Roll-Ups + AI Services"}
 TODAY = date(2026, 11, 3)

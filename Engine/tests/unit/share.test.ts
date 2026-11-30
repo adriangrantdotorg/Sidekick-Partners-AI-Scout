@@ -27,7 +27,7 @@ describe("share preview (content/share-preview.md)", () => {
     expect(siteUrl({ SITE_URL: "javascript:alert(1)" }, null)).toBeNull();
   });
 
-  it("every tab title and the share title end with the firm's (DEMO) tag (user, 11-12-26)", () => {
+  it("every tab title and the share title end with the firm's (DEMO) tag", () => {
     const layout = readFileSync("src/app/layout.tsx", "utf8");
     // one name for every page: the default and the template both read SITE_TITLE, never the bare product
     expect(layout).toMatch(/title:\s*\{\s*default:\s*SITE_TITLE,\s*template:\s*`%s · \$\{SITE_TITLE\}`/);

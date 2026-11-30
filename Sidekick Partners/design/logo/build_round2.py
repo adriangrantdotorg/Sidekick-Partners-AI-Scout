@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Logo round 2: After Hours (option E) without "Partners", AI SCOUT sized three ways.
 
-user, 10-31-26, picking E: "After Hours - Redesign, as you will be removing partners, and as such, I think the
-AI Scout portion will need to be sized appropriately to ensure it looks good."
+Option E was picked; with "Partners" removed, the AI Scout portion must be resized so the
+lockup still looks right.
 Writes logo-variations-2.html beside this file. Run: python3 build_round2.py
 """
 import json
@@ -11,7 +11,7 @@ from build import (CSS, FONTS, FOREST, HERE, JADE, MINT, NIGHT, PALE, arrows, fa
 
 OUT = HERE / "logo-variations-2.html"
 
-# Measured 10-31-26. Sidekick's logo PNG is 463 units tall; its letters ("S", the "k" ascenders) are 300 units
+# Measured from the files: Sidekick's logo PNG is 463 units tall; its letters ("S", the "k" ascenders) are 300 units
 # tall and the word "Sidekick" is 1585 units wide. Bodoni Moda 600: capitals are 0.77 of the font size, and
 # "AI SCOUT" with no letter spacing is 4.90 font sizes wide.
 from lockup import CAP, LETTER_SPACING_EM, LETTERS_H, LOGO_H, font_size  # E1, the pick: its one rule

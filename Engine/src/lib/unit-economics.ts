@@ -75,7 +75,7 @@ export function unscoredWhy(area: string | null | undefined): string | null {
   return (!!area && !scoringLines(area).length && firm.unitEconomics?.unscored?.[area]) || null;
 }
 
-/** The line under the score bars, short and actionable (user, 11-02-26: "too verbose and unclear"):
+/** The line under the score bars, short and actionable:
  *  "Unit Economics: 0 of 20 until a deck adds numbers." The company page adds a Drop a Deck link after it. */
 export function ueNote(rows: UeRow[], points: number, max: number, area?: string | null): string {
   if (unscoredWhy(area)) return `Unit Economics: not scored for ${areaLabel(area)} yet.`;

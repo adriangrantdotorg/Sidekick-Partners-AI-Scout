@@ -1,6 +1,6 @@
 # Demo signal: how Scout says "this is a demo"
 
-Sidekick's pick: **A1, Outlined Tag** (round 2).
+The shipped design: **A1, Outlined Tag** (round 2), a dot-free tag beside the logo.
 
 ## What shipped (in the Engine)
 - `DemoTag` in `Engine/src/components/Shell.tsx`, beside the logo's word in `BrandMark` (the header and the Building

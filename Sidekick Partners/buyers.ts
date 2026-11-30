@@ -63,7 +63,7 @@ export const buyers: FirmBuyer[] = [
 
   /* ---------- Vertical SaaS + Embedded Payments ---------- */
   // software that runs a service business, with payments attached (Mangomint's play); Claude-checked 11-04-26: each
-  // source opened and read for the deal (user, 11-04-26: "ok you can build this"). None has a venture arm Scout could
+  // source opened and read for the deal. None has a venture arm Scout could
   // prove; Shift4 Ventures shows only on a third-party tracker, so it is left out.
   {
     name: "ServiceTitan",

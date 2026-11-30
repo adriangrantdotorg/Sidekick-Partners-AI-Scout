@@ -8,7 +8,7 @@
 
 /* the live site's selected states drop their red: red is reserved for the main action */
 /* the pressed view is a fill, never an inner frame: a 1px inset inside the rounded pill drew a square frame in its corner
-   (user, 11-04-26: "broken design") */
+   */
 .views [aria-pressed=true] { background:var(--elevated) !important; color:var(--heading) !important; box-shadow:none; }
 .lane-chip[aria-pressed=true] { border-color:var(--text-2) !important; color:var(--heading) !important; background:var(--elevated) !important; }
 .lane-chip[aria-pressed=true] b { color:var(--heading) !important; }
@@ -310,7 +310,7 @@
   .x-tile.hero .x-over { position:relative; max-width:none; padding:16px 16px 18px; }
   .x-tile.hero .x-name { font-size:34px; }
   .x-tile.hero .x-sky::after { display:none; }
-  /* the mark under the fit ring, its left edge in line with the words below the picture (user, 11-03-26); the
+  /* the mark under the fit ring, its left edge in line with the words below the picture; the
      picture is as tall as the ring and the mark's slot (a 16:9 picture was too short, so the mark slid aside) */
   .x-tile.hero .x-tm:has(> .x-sky) { container-type:inline-size; }
   .x-tile.hero .x-tm > .x-sky { aspect-ratio:auto; height:calc(14px + 104px + 12px + 16cqw + 14px); }
@@ -413,7 +413,7 @@ html[data-motion="off"] .x-hov, html[data-motion="off"] .x-tile.link { transitio
 .x-tr .x-wbadge .x-ico { width:14px; height:14px; }
 .x-sec .x-fwrap { margin:0 0 20px; }
 .x-pfilters .fsearch { flex:1 1 180px; min-width:180px; max-width:240px; }
-/* a menu never shrinks below its label and its pick, so a pick never shows cut (user, 11-10-26: "Under $" in Funds
+/* a menu never shrinks below its label and its pick, so a pick never shows cut ("Under $" in Funds
    Raised, "broken design"): Sel sets the select's width to the pick's; the row wraps only when picks don't fit */
 .x-pfilters .fsel { flex:1 1 120px; min-width:auto; }
 .x-pfilters .fclear, .fclear { color:var(--text-3) !important; }
@@ -465,7 +465,7 @@ a.x-sig { width:fit-content; justify-self:start; }
 .x-popbox.x-menu, .x-popbox.x-ddmenu { max-height:none; overflow:visible; }
 
 /* One secondary-button style, sitewide: Track, More and View Details share Track's fill, the soft light border
-   More had, and the same text; the votes box takes the same border. Only Visit Website is red. (user, 10-26-26) */
+   More had, and the same text; the votes box takes the same border. Only Visit Website is red. */
 .x-btn.x-track, .x-btn.x-more, a.x-btn.ghost, .x-reveal .x-btn.x-track, .x-reveal .x-btn.x-more, .x-reveal a.x-btn.ghost {
   background:var(--elevated); border-color:rgba(255,255,255,.22); color:var(--heading);
 }
@@ -505,7 +505,7 @@ a.x-sig { width:fit-content; justify-self:start; }
 .x-sky { container-type:inline-size; overflow:hidden; background:linear-gradient(180deg, var(--top) 0%, var(--mid) 58%, var(--low) 100%); }
 .x-sky::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(8,8,10,.62) 0, rgba(8,8,10,.35) 38%, transparent 62%); }
 /* max-width:none: the site's img { max-width:100% } held the art to the card's width, so the drift's -12% showed the
-   page's own background down the right edge (user, 11-05-26: "it should not move to display the green background").
+   page's own background down the right edge.
    116% wide, it drifts 13.9% of the card, so the art's right edge never comes inside the card (a browser test checks). */
 .x-sky .x-skyart { position:absolute; top:0; left:0; height:100%; width:116%; max-width:none; object-fit:cover; object-position:center 62%; }
 .x-sky .x-clouds { position:absolute; top:0; bottom:0; left:0; width:116%; filter:blur(22px);
@@ -520,7 +520,7 @@ a.x-sig { width:fit-content; justify-self:start; }
 .x-sky .x-drift { animation:x-skydrift 70s ease-in-out infinite; }
 @keyframes x-skydrift { 0%, 100% { transform:translateX(0); } 50% { transform:translateX(-12%); } }
 html[data-motion="off"] .x-sky .x-drift { animation:none; }
-/* Must See's picture holds still; the On the Radar cards, Pipeline rows and company pages keep the drift (user, 11-06-26:
+/* Must See's picture holds still; the On the Radar cards, Pipeline rows and company pages keep the drift (
    "make the background image no longer move on the must see area"). Guard: "Must See's picture holds still" (tests/e2e/v2.spec.ts). */
 .x-tile.hero .x-sky .x-drift { animation:none; }
 .x-sky .x-skymark { position:absolute; left:70%; top:28%; transform:translate(-50%, -50%); z-index:1; }
@@ -536,7 +536,7 @@ html[data-motion="off"] .x-sky .x-drift { animation:none; }
 .x-sky .x-skyname { font:700 7cqw/1 var(--font-head); color:#fff; overflow-wrap:break-word; } /* "anywhere" let the flex row squeeze "Chaos" into "Chao / s" */
 .x-sky .x-skymark.m .x-skyname { font-size:5.4cqw; }
 .x-sky .x-skymark.s .x-skyname { font-size:4.2cqw; }
-/* On the Radar cards (user, 11-03-26: "left-aligned and above the tags, but below the thesis fit"): the mark has a slot
+/* On the Radar cards: the mark has a slot
    of its own under the fit ring, its left edge in line with the tags, and the words start below that slot. The picture
    and the words share one cell, so a card with more to say (Crownwell's second row of tags) grows instead of letting
    the mark sit on a tag; the cards in a row grow together. The card's own scrim keeps the words readable: no side fade. */

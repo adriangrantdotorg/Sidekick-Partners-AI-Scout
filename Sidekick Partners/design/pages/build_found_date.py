@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Found Date, round 2: four ways to mark a new startup in the Shortlist with the mint glow dot and fewer words.
 
-user, 11-02-26, picking C (Found Date) from new-badge.html: "show 4 variations of C · Found Date. try including the
-mint glow dot. in variations also find ways to make its less text heavy". Same Shortlist card and stylesheet as
+Builds on option C (Found Date) from new-badge.html: four variations of it that add the
+mint glow dot and use less text. Same Shortlist card and stylesheet as
 build_new_badge.py (run that first with the test site up, so assets/live-scout.css exists). Writes found-date.html.
 Run: python3 build_found_date.py
 """

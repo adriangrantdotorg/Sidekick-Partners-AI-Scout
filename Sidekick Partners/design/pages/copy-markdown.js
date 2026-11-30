@@ -1,5 +1,5 @@
 // Copy as Markdown: hover a section, press its button, and the section's words land on the clipboard as Markdown
-// (user, 10-31-26). The buttons are written into the page by build.py; this file only gives them behavior.
+//. The buttons are written into the page by build.py; this file only gives them behavior.
 (function () {
   var MD_SKIP = ["mdcopy", "dropzone", "filters", "more", "prog", "skrow", "sk"];
   function txt(el) {

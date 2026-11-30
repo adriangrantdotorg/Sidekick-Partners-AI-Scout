@@ -159,7 +159,7 @@ if [ "$FROM" -le 3 ]; then
   # every moving part Engine draws must have been seen in this firm's look first (src/firm/effects.ts, 11-02-26)
   npx tsx scripts/effects.ts || fail "this firm's look has moving parts nobody has looked at yet (listed above)" "show each one to user on a design page, answer it in effects in the firm's profile.ts, then npm run launch -- --from 3"
   step 3 "Build and Tests" --note "one production build (about a minute)"
-  # the share image and tab icons ship with the site (user, 10-30-26 and 10-31-26): none, no build
+  # the share image and tab icons ship with the site: none, no build
   MISSING=$(FIRMCFG brand-missing)
   [ -z "$MISSING" ] || fail "this firm's brand folder lacks $MISSING" "make it (the social-graphics skill's share image round: user picks), save it in the firm's brand/ folder, then npm run launch -- --from 3"
   root_link || fail "Vercel's Root Directory could not be set to Engine (see .logs/root-dir.log)" "on vercel.com, the project's Settings, Build and Deployment, Root Directory: Engine; then npm run launch -- --from 3"
@@ -167,7 +167,7 @@ if [ "$FROM" -le 3 ]; then
   VR build --prod > "$LOG/build.log" 2>&1 || fail "the production build failed (see .logs/build.log)" "fix the error the log names, then npm run launch -- --from 3"
   step 3 "Build and Tests" --note "unit tests"
   npx vitest run > "$LOG/unit.log" 2>&1 || fail "a unit test failed (see .logs/unit.log)" "fix the test the log names, then npm run launch -- --from 3"
-  # a real read by every AI feature that is on, through its real schema (user, 11-03-26: the browser tests only see
+  # a real read by every AI feature that is on, through its real schema (the browser tests only see
   # stand-in answers; "ensure that we do this when it comes to this step")
   if [ "${LAUNCH_SKIP_AI:-}" = "1" ]; then
     step 3 "Build and Tests" --note "real AI reads skipped on request (LAUNCH_SKIP_AI=1)"

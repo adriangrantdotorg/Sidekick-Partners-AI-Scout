@@ -1,7 +1,7 @@
 "use client";
 
 // Anything added on the Tracking page appears in its list the moment the server says yes, and the tab's count
-// moves with it. No reload, no "on the next visit" (user, 10-14-26).
+// moves with it. No reload, no "on the next visit".
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Tabs } from "./Tabs";

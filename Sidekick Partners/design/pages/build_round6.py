@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""The top of the company page, six ways (user, 11-02-26, review note Throwaway/Sidekick Scout Feedback 1.md: "Come
-up with 6 new designs for this above area as I'm still underwhelmed, specifically about the information design and
-layout. It looks too all over the place. For example the one-line description of what the company is should probably
-be near where its name is." and "It's still not clear that 'premium consumer brands' and 'buyer already invested' are
-tags so to speak. They also should not be viewed as similar to '6 days ago'.").
+"""The top of the company page, six ways (six layouts that tidy the information design: the one-line description of what the company does
+sits near its name, and labels such as 'Premium Consumer Brands' and 'Buyer Already Invested' read clearly as tags,
+never like a date such as '6 days ago').
 
 Every option is the whole bare page, cut from the running test site (Crownwell, with Unit Economics gone and the Fit
 Table Pipeline in); only the top area changes. In all six the one-line description sits under the name, the industry

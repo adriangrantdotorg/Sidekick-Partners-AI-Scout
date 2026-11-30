@@ -1,4 +1,4 @@
-// The Co-Investors timeline (user, 11-03-26, round 1's C: "use that version"): newest first, a shared round once with
+// The Co-Investors timeline: newest first, a shared round once with
 // every fund in it, This Week then each month.
 import { describe, it, expect } from "vitest";
 import { timeline, byMonth, fundsLine, money } from "@/lib/timeline";

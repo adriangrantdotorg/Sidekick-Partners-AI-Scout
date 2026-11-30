@@ -134,7 +134,7 @@ export async function loadSeed(seed: Seed, log: (s: string) => void = () => {}) 
   }
   log(`companies ${seed.companies?.length || 0}`);
 
-  // backtests (the three wins were verified by user on 10-12-26)
+  // backtests
   for (const b of seed.backtests || []) {
     await x
       .insert(S.backtests)

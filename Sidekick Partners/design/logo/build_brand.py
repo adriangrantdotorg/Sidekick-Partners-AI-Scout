@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The logo of record (After Hours E1) and the tab icons, written into the firm's brand/ folder for the site (Plan step 11).
+"""The logo of record (After Hours E1) and the tab icons, written into the firm's brand/ folder for the site.
 
 brand/logo.svg is Sidekick's wordmark and arrows exactly as build.py draws them on the dark header (pale mint words,
 glowing mint arrows), with the PNG they are cut from embedded, so the file stands alone. "AI SCOUT" and the rule beside

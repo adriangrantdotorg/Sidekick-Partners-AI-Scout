@@ -5,7 +5,7 @@ import { db, schema as S } from "@/db";
 import { visitor, rateLimit } from "@/lib/visitor";
 
 // only a startup takes a vote: it moves that startup's fit score (src/lib/jobs/score.ts); a vote on anything else changed
-// nothing, so the buttons and these types left the site (user, 11-05-26: "startup votes only")
+// nothing, so the buttons and these types left the site
 const TYPES = new Set(["company"]);
 
 export async function POST(req: Request) {

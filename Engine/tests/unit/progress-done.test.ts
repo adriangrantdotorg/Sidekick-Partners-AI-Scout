@@ -1,4 +1,4 @@
-// The live address shows only with the Open Scout button, once the launch is done (user, 10-14-26): during
+// The live address shows only with the Open Scout button, once the launch is done: during
 // Deploy and Open it is not a site yet. Guards the step rows (local page and the site's Building page), the
 // terminal block and the page markup.
 import { describe, it, expect } from "vitest";

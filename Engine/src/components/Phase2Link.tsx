@@ -2,7 +2,7 @@
 
 import { useUI } from "./ui";
 
-/** Every "Phase II" on screen is this link: it opens the Phase II door (user, 10-14-26). */
+/** Every "Phase II" on screen is this link: it opens the Phase II door. */
 export function Phase2Link({ children = "Phase II" }: { children?: React.ReactNode }) {
   const ui = useUI();
   return (

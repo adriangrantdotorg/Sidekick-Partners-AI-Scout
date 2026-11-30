@@ -1,4 +1,4 @@
-// The Library backfill (user, 10-26-26): the startups the team saved get a card when their funding story is found
+// The Library backfill: the startups the team saved get a card when their funding story is found
 // and the AI Thesis Check says they fit. Runs on ship day: npm run pipeline:all -- library --rounds=5
 import { eq } from "drizzle-orm";
 import { db, schema as S } from "@/db";

@@ -8,7 +8,7 @@ import { DECK_LIMITS, DECK_STATUS, LENS, MOAT, type DeckInput } from "./deck";
 import type { Weights } from "./settings";
 
 // Two switches. Unit Economics scores a deck's figures (off for Sidekick since 11-02-26: "presume that we will not have
-// access to the deck"); deck benchmarks only sets them against their references on the result (user, 11-02-26: "yes
+// access to the deck"); deck benchmarks only sets them against their references on the result ("yes
 // do this"). Either one has the read ask for the figures; only Unit Economics lets them move the fit.
 const FIGURES = () => on("unitEconomics") || on("deckBenchmarks");
 const UE = () => on("unitEconomics");

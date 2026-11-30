@@ -50,7 +50,7 @@ html[data-motion="off"] body::before, html[data-motion="off"] body::after { anim
 .brand.own, a.brand.own { background:transparent; gap:13px; padding:0 24px 0 28px; align-items:center; }
 /* the logo, the rule and AI SCOUT share Sidekick's line: Engine's .brand-lock aligns them on the baseline */
 .brand.own img.brand-logo { height:30px; width:auto; }
-/* the Demo tag (user, 11-12-26, design/demo-signal A1): light brass, small capitals; the header stays dark in both looks */
+/* the Demo tag: light brass, small capitals; the header stays dark in both looks */
 .brand .demo-tag { --demo-tag:#e2c27d; font:700 16px/1 'Source Sans 3', sans-serif; font-variant:small-caps !important;
   text-transform:lowercase !important; letter-spacing:.06em; padding:5px 11px 6px; margin-left:4px; }
 @media (max-width:1320px) { .brand .demo-tag { font-size:13px; padding:4px 8px 5px; } }
@@ -65,7 +65,7 @@ html[data-motion="off"] body::before, html[data-motion="off"] body::after { anim
 .dd .menu a { font:600 16px/1.2 var(--font-body); text-transform:none; letter-spacing:0; }
 .chip { font:600 15px/1 var(--font-body); text-transform:none; letter-spacing:0; border-radius:4px; }
 .ticker .lbl { background:var(--brass); color:#10261f; }
-/* the Live label (user, 11-02-26, round 8's A: "use R8-A-today.html for live label"): a mint dot that breathes on
+/* the Live label: a mint dot that breathes on
    the brass tab, Live in Source Sans 3 bold, names fading in from under it. Its glow is mint: Engine's white glow,
    made for a red tab, vanished on the brass and read as a dead dot. */
 .ticker .lbl { padding:0 18px; gap:10px; font:700 15px/1 var(--font-body); }
@@ -262,7 +262,7 @@ body * { text-transform:none !important; letter-spacing:normal !important; }
 .pgh h1 { font:600 44px/1 var(--font-head); font-variant:small-caps; color:var(--heading); letter-spacing:.03em !important; }
 .pgh .label { font:600 15px/1.2 var(--font-body); color:var(--text-3); }
 /* Settings' group names (Yours, Shared, Record) are headers over their sections, never read as one more section without
-   a shortcut (user, 11-03-26: "broken design, see the areas with no shortcuts"): brass, bold, a rule and room above */
+   a shortcut: brass, bold, a rule and room above */
 .snav .grp { font:700 13px/1.2 var(--font-body); letter-spacing:.08em; color:var(--gold); margin:22px 12px 8px; padding-top:18px; border-top:1px solid var(--border); }
 .snav > :first-child > .grp { margin-top:0; padding-top:0; border-top:0; }
 .pgh .label { color:var(--red-ink); }
@@ -288,7 +288,7 @@ main > .empty, .today > .empty { margin:8px 40px 28px; border-style:dashed; font
 .board .col-h, .board .mini .nm, .board .mini .sc, .board .mini .foot2 a { font-family:var(--font-body) !important; }
 .board .col-h { font-size:15px; font-weight:700; color:var(--text); }
 .board .mini { background:var(--field); border-color:var(--border); padding:16px 16px 14px; gap:10px; }
-/* the Board's words at reading size (user, 11-03-26: "The text size is too small within each card") */
+/* the Board's words at reading size */
 .board .mini .nm { font-size:20px; text-transform:none; letter-spacing:0; }
 .board .mini .sc { font-size:20px; }
 .board .mini .why { font-size:16px; line-height:1.5; }
@@ -299,7 +299,7 @@ main > .empty, .today > .empty { margin:8px 40px 28px; border-style:dashed; font
    tags and sources, Settings' toggles, Filings' table head, Backtest's steps, Today's counts and filter values; the browser test "small labels are never in
    the heading font" checks every page) */
 .tag, .src2, .lock-chip, .kicker, .seg2 button, table.t th, .steps b, .h .note-h, .scard h3 .note-h { font-family:var(--font-body) !important; font-size:14px !important; font-weight:600; }
-/* Trends' sparklines glow mint, like the Live dot (user, 11-03-26: "mint glow", picked on
+/* Trends' sparklines glow mint, like the Live dot ("mint glow", picked on
    design/pages/review-trends-glow.html); Engine's glow, made for a dark page, was a faint dark shadow on cream */
 .spark polyline { filter:drop-shadow(0 0 5px rgba(48,225,174,.95)) drop-shadow(0 0 1px rgba(48,225,174,.8)); }
 /* a fund's name in the deals table and on its tile (found 11-03-26 once Co-Investors had rows: Cormorant at 14px) */
@@ -326,7 +326,7 @@ table.t td .fund, .brands b { font:700 15px/1.3 var(--font-body) !important; let
 .x-meta > * { background:none !important; border:0 !important; padding:0 !important; border-radius:0 !important; font:600 17px/1.5 var(--font-body) !important; color:var(--text-2) !important; }
 .x-meta > .x-area:first-child { color:var(--forest) !important; }
 .x-meta > .x-inv { color:#7a5a1c !important; }
-/* anything Scout states from a source links to it, and looks like a link (user, 11-02-26) */
+/* anything Scout states from a source links to it, and looks like a link */
 .x-sec a[href^="http"]:not([class]), .sec a[href^="http"]:not([class]), .x-deal a[href^="http"]:not([class]), .x-rounds a[href^="http"]:not([class]), .x-already a, .x-exitnote a, .x-uefyi a, .x-acqt td a:not([class]), .x-deal a[href^="#"]:not([class]) {
   color:#7a5a1c !important; text-decoration:underline dotted 1px; text-underline-offset:3px; }
 .note-h { font:600 15px/1.2 var(--font-body); color:var(--text-3); }
@@ -357,7 +357,7 @@ table.t td .fund, .brands b { font:700 15px/1.3 var(--font-body) !important; let
 .x-flag.missing svg { color:#a36a12; } .x-flag.missing .x-flag-st { color:#7a4b06; background:#f6e6c5; box-shadow:inset 0 0 0 1px #c98a1b; }
 .x-flag.clear svg { color:#1b5d4a; } .x-flag.clear .x-flag-st { color:#1b5d4a; background:#dfeee6; box-shadow:none; }
 
-/* ==== Dark: Blue Charcoal (user, 11-03-26, round 3's E: "use this color scheme"; written by design/pages/build_dark.py with design/pages/build_dark3.py's palette) ==== */
+/* ==== Dark: Blue Charcoal ==== */
 /* Sidekick dark mode: the cards (the floor, logo, ticker and brass call to action are the light look's) */
 html[data-theme="dark"] .x-sec, html[data-theme="dark"] .x-deal, html[data-theme="dark"] .x-rounds, html[data-theme="dark"] .dcol .sec, html[data-theme="dark"] .x-start, html[data-theme="dark"] .x-already, html[data-theme="dark"] .x-notrec, html[data-theme="dark"] .building .pg, html[data-theme="dark"] .x-row, html[data-theme="dark"] .memo, html[data-theme="dark"] .ph, html[data-theme="dark"] .ph-lede, html[data-theme="dark"] .filters, html[data-theme="dark"] .x-ftable, html[data-theme="dark"] .list, html[data-theme="dark"] .lanes, html[data-theme="dark"] .pgh, html[data-theme="dark"] .doc .main, html[data-theme="dark"] .doc .rail, html[data-theme="dark"] .snav, html[data-theme="dark"] .pane, html[data-theme="dark"] .tabs, html[data-theme="dark"] .tabadd, html[data-theme="dark"] .x-rows > .empty, html[data-theme="dark"] main > .empty, html[data-theme="dark"] .today > .empty, html[data-theme="dark"] .board, html[data-theme="dark"] [role="tabpanel"] > div > .explain {
   --card:#191c21; --text:#f3f5f8; --text-2:#d3d8de; --text-3:#aeb5bf; --heading:#ffffff; --border:rgba(255,255,255,.14);
@@ -367,7 +367,7 @@ html[data-theme="dark"] .x-sec, html[data-theme="dark"] .x-deal, html[data-theme
 }
 /* no box-shadow here: Light joins a page's title, description and filters into one card by turning their own frames
    off (brand/theme.css), and a frame set here put one back on every part (11-03-26: "broken designs - too many boxes") */
-/* the search boxes white, with dark words, so they stand out on dark cards (user, 11-03-26: "make the highlight area
+/* the search boxes white, with dark words, so they stand out on dark cards ("make the highlight area
    in the screenshot white so it's easier to see") */
 html[data-theme="dark"] :is(.fsearch, .filters .fsearch, .pgh .fsearch, .tabadd .fsearch) { background:#ffffff; border-color:#ffffff; }
 html[data-theme="dark"] .fsearch input { color:#1d2622; }

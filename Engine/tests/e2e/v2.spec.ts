@@ -49,7 +49,7 @@ test("Must See shows no website button with no official site, and no Funds Raise
 });
 
 test("Must See's picture holds still, while the other startup pictures keep their drift", async ({ page }) => {
-  // user, 11-06-26: "make the background image no longer move on the must see area"
+  // "make the background image no longer move on the must see area"
   await page.goto(HOME);
   await ready(page);
   const names = await page.evaluate(() => {
@@ -71,7 +71,7 @@ test("Must See's picture holds still, while the other startup pictures keep thei
 });
 
 test("Must See with no product picture draws Brand Sky: the startup's mark in the open sky, clear of the words, never a gray letter", async ({ page }) => {
-  // user, 10-30-26: Helios showed a gray "H"; Brand Sky (src/lib/brand.ts) always has a backdrop and a mark
+  // Helios showed a gray "H"; Brand Sky (src/lib/brand.ts) always has a backdrop and a mark
   await page.goto(HOME);
   await ready(page);
   const hero = page.locator(".x-tile.hero");
@@ -135,7 +135,7 @@ test("Must See on a phone: the name, the fit ring and the buttons never sit on e
   });
   if (mark) {
     boxes.push([".x-skymark", mark]);
-    // user, 11-03-26: the mark under the fit ring, left-aligned with the words, above the tags
+    // the mark under the fit ring, left-aligned with the words, above the tags
     const [ring, tag] = await Promise.all([hero.locator(".x-tl .x-fit").boundingBox(), hero.locator(".x-tags > *").first().boundingBox()]);
     expect(Math.abs(mark.x - tag!.x), "the mark lines up with the tags").toBeLessThanOrEqual(3);
     expect(mark.y, "the mark is below the fit ring").toBeGreaterThanOrEqual(ring!.y + ring!.height);
@@ -183,7 +183,7 @@ test("On the Radar: a card with no product picture draws Brand Sky, its mark cle
       const m = draw(mk);
       const others = [t.querySelector(".x-tl .x-fit"), t.querySelector(".x-tr > *"), ...t.querySelectorAll(".x-over .x-name, .x-over .x-tags > *, .x-over .x-funds")].filter(Boolean) as Element[];
       for (const o of others) if (hit(m, draw(o)) > 0) bad.push(`${t.getAttribute("aria-label")}: mark covers ${o.className}`);
-      // user, 11-03-26: "left-aligned and above the tags, but below the thesis fit"
+      // "left-aligned and above the tags, but below the thesis fit"
       const ring = t.querySelector(".x-tl .x-fit")!.getBoundingClientRect(), tag = t.querySelector(".x-over .x-tags > *")!.getBoundingClientRect();
       if (Math.abs(m.x - tag.left) > 3) bad.push(`${t.getAttribute("aria-label")}: mark starts at ${Math.round(m.x)}, the tags at ${Math.round(tag.left)}`);
       if (m.y < ring.bottom) bad.push(`${t.getAttribute("aria-label")}: mark is not below the fit ring`);
@@ -238,7 +238,7 @@ test("a tile opens its company page; its own buttons and links don't", async ({ 
   await expect(page.locator("h1.x-dname")).toBeVisible();
 });
 
-test("every Pipeline menu shows its pick whole, with no focus box inside the pill (user, 11-10-26: \"Under $\", broken design)", async ({ page }) => {
+test("every Pipeline menu shows its pick whole, with no focus box inside the pill", async ({ page }) => {
   for (const width of [1440, 1100]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/pipeline");
@@ -268,7 +268,7 @@ test("every Pipeline menu shows its pick whole, with no focus box inside the pil
   }
 });
 
-test("Back from a startup returns to the Pipeline's filters and page (user, 11-10-26: it opened page 1)", async ({ page }) => {
+test("Back from a startup returns to the Pipeline's filters and page", async ({ page }) => {
   await page.goto("/pipeline");
   await ready(page);
   const funds = page.locator('select[aria-label="Funds Raised"]');
@@ -586,7 +586,7 @@ test("Draft the Memo past today's 4 drafts: an error card that stays and says wh
   const card = page.getByTestId("error-card");
   await expect(card).toContainText("Today's AI drafts are used");
   await expect(card).toContainText("Drafting comes back tomorrow");
-  // no outline to download or copy beside it (user, 11-04-26: "remove the download the Markdown file btn")
+  // no outline to download or copy beside it
   await expect(page.locator("#memo")).not.toContainText(/Download|Copy the Outline/);
   await page.waitForTimeout(6000);
   await expect(card).toBeVisible(); // errors stay until closed

@@ -2,7 +2,7 @@
 """The site's favicon, from the logo of record (After Hours E1): Sidekick's arrows in mint on night. No glow: it
 doesn't show at 16-32 px, and macOS's SVG renderer (CoreSVG) drops the filter, so the PNGs and the SVG would differ.
 
-user, 10-31-26: "ensure when we do deploy to vercel in the future that we for sure have a favicon". Writes, beside
+Every deploy should ship with a favicon. Writes, beside
 this file in favicon/: icon.svg (the tab icon, any size), icon.png (512 x 512, rounded corners) and apple-icon.png
 (180 x 180, a full square: iOS rounds it itself and fills transparency with black). At build step 13 these become the
 Engine's `app/icon.svg`, `app/icon.png` and `app/apple-icon.png` for Sidekick. Run: python3 build_favicon.py

@@ -154,7 +154,7 @@ test("View on GitHub: the top bar and the footer open the public repo in a new w
   const REPO = FIRM.repoUrl;
   test.skip(!REPO, "this firm shows no GitHub link (repoUrl is empty)");
   await context.route("https://github.com/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>repo</title>" }));
-  // the label shortens with the other chips but never disappears (user, 10-30-26: icon + text)
+  // the label shortens with the other chips but never disappears
   for (const [w, label] of [[1440, "View on GitHub"], [1180, "GitHub"], [390, "GitHub"]] as const) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto("/pipeline");

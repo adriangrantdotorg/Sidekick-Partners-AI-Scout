@@ -1,4 +1,4 @@
-// The Demo tag (user, 11-12-26; Sidekick's pick: Sidekick Partners/design/demo-signal, A1): a site with a builder says
+// The Demo tag: a site with a builder says
 // it is a demo beside its logo, at every width; the public copy (no builder) draws none.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

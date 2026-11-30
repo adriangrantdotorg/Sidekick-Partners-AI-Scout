@@ -1,4 +1,4 @@
-// Copy as Markdown (user, 10-31-26: "on hover of a section, that sections text can be copied in markdown format"): a
+// Copy as Markdown: a
 // section of the page, as the reader sees it, turned into Markdown. Headings → ##, tables → Markdown tables, term
 // lists → **Term:** text, rows marked data-md="li" → one bullet each (its data-md-text when it has one; data-md="kv":
 // its first part in bold). Buttons, icons and anything marked data-md="skip" stay out; a status chip (data-md="tag")

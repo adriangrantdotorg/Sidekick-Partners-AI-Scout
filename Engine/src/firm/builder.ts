@@ -1,5 +1,5 @@
 // Who built the site: the footer's "Built by", the About page, Phase II's "Talk to" button and the disclaimer
-// (user, 11-05-26: "credit only my site"). It lives in the firm's brand/builder.json, copied here by
+//. It lives in the firm's brand/builder.json, copied here by
 // firm.config.mjs, never in Engine's code; the public copy leaves that file out, so a stranger's site credits no one.
 // A Vercel setting was the first plan, but a local build reads a Production value as "[SENSITIVE]".
 import data from "./builder.json";

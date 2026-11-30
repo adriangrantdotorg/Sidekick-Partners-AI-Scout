@@ -1,4 +1,4 @@
-// The startups the firm's team saved (its library.ts), for the Library backfill (user, 10-26-26): each gets a name search for its funding
+// The startups the firm's team saved (its library.ts), for the Library backfill: each gets a name search for its funding
 // story, and the AI Thesis Check is the screen, so only a consumer startup in the thesis, under the cap, gets a card.
 // Scout can't read Notion: this list was pulled on 10-26-26 and is pulled again when the pages change.
 import { isSubject } from "./backtest";

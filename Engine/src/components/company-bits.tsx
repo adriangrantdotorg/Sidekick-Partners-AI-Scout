@@ -69,7 +69,7 @@ export function CompanyNotes({ companyId, name, initial }: { companyId: number; 
 }
 
 // The memo panel: Draft the Memo, and the draft it writes. No outline is handed out on its own, no download and no copy
-// for another AI (user, 11-04-26: "remove the download the Markdown file btn, as it contains elements that are
+// for another AI ("remove the download the Markdown file btn, as it contains elements that are
 // incomplete, which is of no value to a prospective investor"). With AI off the panel says so, and nothing else.
 export function MemoPanel({ id, name, ai }: { id: number; name: string; ai: boolean }) {
   const ui = useUI();
@@ -116,7 +116,7 @@ export function MemoPanel({ id, name, ai }: { id: number; name: string; ai: bool
         <>
           <p style={{ fontSize: 13, color: "var(--text-3)" }}>A first draft for the team to talk through. Give the figures a quick look before it goes further.</p>
           <pre>{draft}</pre>
-          {/* Copy the Draft (user, 11-05-26: "do this"): the finished draft only, never the outline, titled so it pastes into a doc or an email */}
+          {/* Copy the Draft: the finished draft only, never the outline, titled so it pastes into a doc or an email */}
           <div className="row">
             <button
               className="btn"

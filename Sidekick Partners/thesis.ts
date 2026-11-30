@@ -114,7 +114,7 @@ export const thesis: FirmThesis = {
     { key: "money-rails", label: "the rails money moves on", parallel: "DailyPay", re: /\b(earned wage|on-demand pay|pay-by-bank|open banking|accounts (?:receivable|payable)|usage-based billing|invoic\w+|payouts?)\b/i, areas: ["vertical-saas"] },
     { key: "ai-roll-up", label: "buying service firms and running them on software", parallel: "LedgerWay", re: /\b(roll-?ups?|acquir\w+ (?:accounting|cpa|insurance|service|law|bookkeeping) (?:firms|practices|agencies)|tech-enabled services?|ai-(?:enabled|native) services?|buy[- ]and[- ]build)\b/i, areas: ["roll-ups"] },
   ],
-  // Scout presumes no deck (user, 11-02-26: "view it as an accessory not a prerequisite"): Unit Economics scored
+  // Scout presumes no deck: Unit Economics scored
   // only a deck's figures, so its 20 points went 5 each to Thesis Fit, Stage and Check, Signal Strength and Team.
   // Culture's 15 left with the Culture page (step 9). The parts add up to 100, before the team's votes.
   weights: { thesis: 35, stage: 25, signal: 20, culture: 0, unitEconomics: 0, team: 15, geo: 5 },

@@ -20,7 +20,7 @@ const SRC: Record<string, string> = { news: "News", industry: "News", "google-tr
 
 export default async function Page() {
   const trends = await trendCards(30);
-  // no trend: Trends is hidden (user, 11-04-26), and an old link to it lands on Today rather than an empty page
+  // no trend: Trends is hidden, and an old link to it lands on Today rather than an empty page
   if (!trends.length) redirect("/");
   const tracked = trends.filter((t) => t.tracked).length;
   const areas = Object.entries(AREA_LABEL).map(([key, label]) => ({ key, label, n: trends.filter((t) => t.thesisArea === key).length }));

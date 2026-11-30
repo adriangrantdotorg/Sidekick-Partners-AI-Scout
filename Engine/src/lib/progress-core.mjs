@@ -1,27 +1,24 @@
 // One producer for the build-progress view. Used by scripts/step.ts (inlined into the
 // local file:// page) and by the live Building page. Plain JS so both can load it.
 
-// The six steps of `npm run launch` (v7, 11-03-26). Fill the Site holds the jobs that fill a new database (the first
+// The six steps of `npm run launch`. Fill the Site holds the jobs that fill a new database (the first
 // pull, and on a first launch with no seed the 12-month backfill, the AI Thesis Check and the Library), each listed
-// on the page. Before v7 they ran unseen inside step 5 "Open" and the page said "Step 5 of 5 · (5 of 9) · ~1 min" for
-// half an hour (user, 11-03-26: "stating that something is 1 minute to go for several minutes is a poor user
-// experience").
+// on the page.
 export const STEPS = ["Setup", "Database", "Build and Tests", "Deploy", "Fill the Site", "Open"];
-// minutes; measured 11-03-26 on Sidekick's launch: 0:10 · 0:08 · 4:17 · 0:20, Open about a minute. Fill the Site's
+// minutes; measured on Sidekick's launch: 0:10 · 0:08 · 4:17 · 0:20, Open about a minute. Fill the Site's
 // own minutes come from its jobs (JOB_SECONDS); its budget here is for a launch whose first pull runs behind the site.
 export const BUDGETS = [2, 1, 5, 1, 1, 1];
 // From this step on the deployed site is the real one: its Building page switches off (scripts/step.ts).
 export const LIVE_FROM = 5;
 
-// Seconds each job took on Sidekick's first pull (11-03-26), the starting estimate for a job that has no count of its
+// Seconds each job took on Sidekick's first pull, the starting estimate for a job that has no count of its
 // own yet; a job that reports "N of M" is estimated from its own pace instead.
 export const JOB_SECONDS = {
   "collect-media": 15, "collect-signals": 60, trends: 5, "funds-neighborhood": 100, "funds-synergistic": 60,
   score: 10, enrich: 480, alerts: 30, "monday-brief": 30, backfill: 1800, "thesis-check-all": 900, library: 600, "team-picks": 30,
-  // Sidekick's 86 portfolio companies, measured on a copy of the live data (11-04-26: 2,625 s, the Proof Finder)
+  // Sidekick's 86 portfolio companies, measured on a copy of the live data (2,625 s)
   "portfolio-backtest": 2700,
-  // every stored news link a page shows, opened once: Sidekick's 391, measured on a copy of the live data (11-04-26:
-  // 1,564 s). A launch's leftovers are fewer (each job opens its own); the job's own count corrects the estimate
+  // every stored news link a page shows, opened once: Sidekick's 391, measured on a copy of the live data (1,564 s). A launch's leftovers are fewer (each job opens its own); the job's own count corrects the estimate
   "links-all": 1560,
 };
 const jobGuess = (j) => JOB_SECONDS[j.key] ?? 120;
@@ -125,7 +122,7 @@ export function stepRows(p) {
     const state = p && p.done ? "done" : n < cur ? "done" : n === cur ? "now" : "todo";
     const d = p && p.durations ? p.durations[n] : undefined;
     let label = name;
-    // the address appears only once the launch is done, together with the Open Scout button (user, 10-14-26)
+    // the address appears only once the launch is done, together with the Open Scout button
     if (name === "Deploy" && p && p.done && p.liveUrl) label = name + " · live at " + p.liveUrl.replace(/^https?:\/\//, "");
     const jobs = n === cur && p && Array.isArray(p.jobs) ? p.jobs : [];
     const time = state === "done" && typeof d === "number" ? clock(d) : state === "now" && jobs.length

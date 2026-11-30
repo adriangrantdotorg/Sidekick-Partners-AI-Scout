@@ -111,7 +111,7 @@ export function CultureRow({ o, compact }: { o: Overlap; compact?: boolean }) {
           </div>
         )}
       </div>
-      {/* only a startup takes a vote (user, 11-05-26: "startup votes only"): a row whose startup is in Scout votes for that startup */}
+      {/* only a startup takes a vote: a row whose startup is in Scout votes for that startup */}
       {o.companyId ? <Vote k={`company:${o.companyId}`} initial={o.votes} name={o.entity} /> : null}
     </div>
   );
@@ -276,7 +276,7 @@ export function FilingTable({ rows, compact }: { rows: Filing[]; compact?: boole
                 </td>
               )}
               <td>
-                {/* only a startup takes a vote (user, 11-05-26: "startup votes only"): a row whose startup is in Scout votes for that startup */}
+                {/* only a startup takes a vote: a row whose startup is in Scout votes for that startup */}
                 {f.companyId ? <Vote k={`company:${f.companyId}`} initial={f.votes} name={f.issuer} row /> : null}
               </td>
             </tr>
@@ -357,7 +357,7 @@ export function FundItemTable({ items, compact }: { items: FundItem[]; compact?:
               </span>
             </td>
             <td>
-              {/* only a startup takes a vote (user, 11-05-26: "startup votes only"): a row whose startup is in Scout votes for that startup */}
+              {/* only a startup takes a vote: a row whose startup is in Scout votes for that startup */}
               {i.companyId ? <Vote k={`company:${i.companyId}`} initial={i.votes} name={i.company || i.fund.name} row /> : null}
             </td>
           </tr>

@@ -1,4 +1,4 @@
-// News Links (Plan step 13b; user, 11-04-26: "open each link once"), on a test database with Google's own answers
+// News Links, on a test database with Google's own answers
 // captured on 11-04-26 (tests/fixtures/proof/: its search, its redirect page and its batchexecute answer, which gives
 // TechCrunch's Rebuy Series A). Every Google News link a page shows is opened once, the article's address replaces it
 // everywhere it is stored, and a story seen again is saved under that address, never as a second row.
@@ -152,7 +152,7 @@ describe("News Links", () => {
   });
 });
 
-describe("a deploy never starts the stored backlog (user, 11-04-26: \"I want to be able to trigger that at my own convenience\")", () => {
+describe("a deploy never starts the stored backlog", () => {
   it("a job opens only the links it saved; the ones stored before wait for links-all", async () => {
     const old = "https://news.google.com/rss/articles/CBMiTESTONLYBACKLOG";
     const fresh = "https://news.google.com/rss/articles/CBMiTESTONLYFRESH";

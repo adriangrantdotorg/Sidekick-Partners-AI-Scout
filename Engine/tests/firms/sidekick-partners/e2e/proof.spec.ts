@@ -10,7 +10,7 @@ test("the Backtest: the proven deals first, each win a linked sentence, the tool
   const any = page.locator("#any");
   const tile = page.locator("#firm-deals article#fieldnote");
   await expect(tile).toBeVisible();
-  // Proven on Sidekick's Deals, then Backtest Any Startup (user, 11-04-26: "move 'Backtest Any Startup' below")
+  // Proven on Sidekick's Deals, then Backtest Any Startup
   expect((await page.locator("#firm-deals").boundingBox())!.y).toBeLessThan((await any.boundingBox())!.y);
   await expect(page.locator("#firm-deals .sub")).toHaveCount(0);
   await expect(any).not.toContainText("no AI");
@@ -24,7 +24,7 @@ test("the Backtest: the proven deals first, each win a linked sentence, the tool
   // removed on 11-04-26: the rejected signals, the "no earlier signal" list, the report link, the votes
   for (const gone of ["Rejected", "No Earlier Signal", "The Report That Dates the Round"]) await expect(page.locator("main")).not.toContainText(gone);
   await expect(page.locator("main [data-vote]")).toHaveCount(0);
-  // the deals no reputable page dates yet are not shown at all (user, 11-04-26: "remove 'Waiting for a Report'")
+  // the deals no reputable page dates yet are not shown at all
   for (const gone of ["Waiting for a Report", "The same check", "Brightcap", "Tidewell"]) await expect(page.locator("main")).not.toContainText(gone);
   await expect(page.locator("#waiting, article#tidewell, article#brightcap")).toHaveCount(0);
   await expect(page.locator(".rail .toc a")).toHaveText(["Proven on Sidekick's Deals", "Backtest Any Startup"]);

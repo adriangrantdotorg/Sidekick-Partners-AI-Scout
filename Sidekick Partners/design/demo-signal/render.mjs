@@ -1,4 +1,4 @@
-// The live Today page as a browser draws it (live times filled in), in the dark look user's Mac uses.
+// The live Today page as a browser draws it (live times filled in), in dark mode.
 // Run with the repo's Playwright: cd <a folder with node_modules/@playwright/test> && node <this file> <url>
 import { createRequire } from "node:module";
 const require = createRequire(process.cwd() + "/");
