@@ -413,8 +413,7 @@ html[data-motion="off"] .x-hov, html[data-motion="off"] .x-tile.link { transitio
 .x-tr .x-wbadge .x-ico { width:14px; height:14px; }
 .x-sec .x-fwrap { margin:0 0 20px; }
 .x-pfilters .fsearch { flex:1 1 180px; min-width:180px; max-width:240px; }
-/* a menu never shrinks below its label and its pick, so a pick never shows cut ("Under $" in Funds
-   Raised, "broken design"): Sel sets the select's width to the pick's; the row wraps only when picks don't fit */
+/* a menu never shrinks below its label and its pick, so a pick never shows cut: Sel sets the select's width to the pick's; the row wraps only when picks don't fit */
 .x-pfilters .fsel { flex:1 1 120px; min-width:auto; }
 .x-pfilters .fclear, .fclear { color:var(--text-3) !important; }
 .x-pfilters { flex-wrap:wrap; }
@@ -520,8 +519,7 @@ a.x-sig { width:fit-content; justify-self:start; }
 .x-sky .x-drift { animation:x-skydrift 70s ease-in-out infinite; }
 @keyframes x-skydrift { 0%, 100% { transform:translateX(0); } 50% { transform:translateX(-12%); } }
 html[data-motion="off"] .x-sky .x-drift { animation:none; }
-/* Must See's picture holds still; the On the Radar cards, Pipeline rows and company pages keep the drift (
-   "make the background image no longer move on the must see area"). Guard: "Must See's picture holds still" (tests/e2e/v2.spec.ts). */
+/* Must See's picture holds still; the On the Radar cards, Pipeline rows and company pages keep the drift. Guard: "Must See's picture holds still" (tests/e2e/v2.spec.ts). */
 .x-tile.hero .x-sky .x-drift { animation:none; }
 .x-sky .x-skymark { position:absolute; left:70%; top:28%; transform:translate(-50%, -50%); z-index:1; }
 .x-sky .x-skymark.logo { width:30%; height:34%; object-fit:contain; } /* a small logo file scales up; a square one fits the height */
@@ -743,8 +741,7 @@ main .x-deal.x-cover { display:block; padding:0; overflow:hidden; }
 .x-cover .x-cvmedia .x-media { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
 .x-cover .x-cvmedia .x-skymark, .x-cover .x-cvmedia .x-sky::after { display:none; }
 /* the words sit on a dark shade from the left and the bottom, in both looks, so they read over any picture, even one
-   with its own words on it (user, 11-04-26, Kairos Health: "the background image contains text, which will therefore
-   make the text on top of it illegible"); the picture stays clear on the right */
+   with its own words on it; the picture stays clear on the right */
 .x-cover .x-cv::after { content:""; position:absolute; inset:0; pointer-events:none; background:
   linear-gradient(90deg, rgba(8,10,9,.9) 0%, rgba(8,10,9,.82) 34%, rgba(8,10,9,.45) 58%, rgba(8,10,9,0) 82%),
   linear-gradient(180deg, rgba(8,10,9,0) 30%, rgba(8,10,9,.55) 100%); }
@@ -801,8 +798,7 @@ main .x-deal.x-cover { display:block; padding:0; overflow:hidden; }
 .tl-check { margin:6px 0 0; font:400 14px/1.4 var(--font-body); color:var(--text-3); }
 @media (max-width:720px) { .tl-sec { margin:0 12px 20px; padding:20px 16px; } .tl { padding-left:18px; } .te > i { left:-26px; } .tg h3 { margin-left:-18px; padding-left:18px; } }
 
-/* Trends in two columns (brand.trends = "columns"; Sidekick, user 11-04-26, round 1's B with round 2's A:
-   design/pages/TL-A-trends.html): the story and two labeled buttons on the left, the numbers and Track on the right;
+/* Trends in two columns: the story and two labeled buttons on the left, the numbers and Track on the right;
    the stories open in a row of their own under the buttons, so neither button moves */
 .tcard.tcol { display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:36px; padding:32px 4px; }
 .tcol h3 { margin:12px 0 0; font:600 30px/1.15 var(--font-head); color:var(--heading); }

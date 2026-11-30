@@ -1,5 +1,4 @@
-// Startups the team added by hand with checked details ("add the below companies to the sidekick
-// scout … ensure all their key details are filled out (description, logo, etc). find revenue estimates"): Tip Top
+// Startups the team added by hand with checked details: Tip Top
 // Proper Cocktails and Kaizntree. Each gets its card from Sidekick's library.ts, tracked, with no AI check, and its page
 // lists every fact with the source that states it.
 import { describe, it, expect, beforeAll } from "vitest";

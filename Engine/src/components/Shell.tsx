@@ -38,8 +38,7 @@ export const MORE = [
   { href: "/about", label: "About" },
 ];
 const ALL_PAGES = [...NAV, ...MONEY, ...MORE];
-// a week with no trend hides Trends everywhere: the top bar, the phone tab bar, ⌘K and g t ("if
-// there are scenarios where there are no trends, then the trend page should be hidden"); the layout reads the count
+// a week with no trend hides Trends everywhere: the top bar, the phone tab bar, ⌘K and g t; the layout reads the count
 const TrendsOn = createContext(true);
 const NAV_NO_TRENDS = NAV.filter((p) => p.href !== "/trends");
 const ALL_NO_TRENDS = ALL_PAGES.filter((p) => p.href !== "/trends");
@@ -664,8 +663,7 @@ function ScrollTop() {
 }
 
 /** A link with an address inside a page (the ticker's `/synergistic-funds#fi4`, a trend, a filing) lands ON its item:
- *  scrolled below the top bar and marked `data-landed`, which globals.css tints (user, 11-05-26, second report of a
- *  link that "sent me to the page at the top"). It runs after every in-app navigation and hash change, because Next's
+ *  scrolled below the top bar and marked `data-landed`, which globals.css tints. It runs after every in-app navigation and hash change, because Next's
  *  client navigation never sets :target, and it also finds a row that answers for the address in `data-also` (one deal
  *  row stands for every fund's copy of it). It waits up to 2 s for the item to be drawn. */
 function Landing() {
@@ -713,8 +711,7 @@ function SaveRefresh() {
   useEffect(() => {
     let t: ReturnType<typeof setTimeout> | undefined;
     // while the purge is on its way, a link clicked opens only after it lands: before, a click on Tracking right after
-    // a Track could open the browser's old copy ("I had to hit refresh"; under load the purge took
-    // longer than the 600 ms a test waited, 11-04-26)
+    // a Track could open the browser's old copy
     let pending: Promise<void> | null = null;
     let done: (() => void) | null = null;
     // A second purge once the saves stop (11-05-26, the Tracking test's third sighting, read from its trace): a page the

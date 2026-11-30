@@ -142,8 +142,7 @@ export function ownWhat(description: string | null): string {
   return d.length > 30 && !HEADLINE.test(d.split(/(?<=[.!?])\s/)[0]) ? shortWhat(d) : "";
 }
 /** A description that says nothing: no words of its own, or fewer than three ("Homepage", the name again). The enrich
- *  job replaces it with the company's own homepage description ("if a website is known, then surely
- *  there should be a description"). */
+ *  job replaces it with the company's own homepage description. */
 export function weakDescription(description: string | null): boolean {
   return ownWhat(description).split(/\s+/).filter(Boolean).length < 3;
 }

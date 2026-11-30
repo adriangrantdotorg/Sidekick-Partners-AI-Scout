@@ -1,6 +1,4 @@
-// A week with no trend hides Trends everywhere ("if there are scenarios where there are no trends,
-// then the trend page should be hidden"; again 11-05-26: "if there's nothing to show on this page (Trends) then the page
-// should be hidden"): the top bar, the phone tab bar, ⌘K and g t drop it, and an old link lands on Today.
+// A week with no trend hides Trends everywhere: the top bar, the phone tab bar, ⌘K and g t drop it, and an old link lands on Today.
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";

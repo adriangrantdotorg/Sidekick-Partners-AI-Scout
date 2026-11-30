@@ -320,8 +320,7 @@ export type FirmBrand = {
    *  the right. */
   trends?: "cards" | "columns";
   /** Startup logos (their file addresses, as Brand Sky found them) drawn white with a soft shadow on their picture.
-   *  One logo at a time, picked by eye, never a rule for every dark logo (Sidekick, user 11-06-26, Trepo: "a one-time
-   *  thing for that specific logo"). A new logo file at that startup draws in its own colors again. */
+   *  One logo at a time, picked by eye, never a rule for every dark logo. A new logo file at that startup draws in its own colors again. */
   whiteLogos?: string[];
 };
 
@@ -341,8 +340,7 @@ export type CheckedFact = {
   date?: string;
 };
 
-/** A startup the team added by hand with details checked against their sources ("ensure all their
- *  key details are filled out"). It gets its card from these, tracked, with no funding-story search and no AI Thesis
+/** A startup the team added by hand with details checked against their sources. It gets its card from these, tracked, with no funding-story search and no AI Thesis
  *  Check (src/lib/jobs/team-picks.ts); its page lists `facts` under Key Facts. */
 export type CheckedDetails = {
   /** When the details were checked, MM-DD-YY. */
@@ -378,8 +376,7 @@ export type FirmProfile = {
   aliases?: string[];
   /** The site's name in titles, Slack and the header: "Courtside Ventures Scout". */
   product: string;
-  /** Words after the product in every browser tab and link preview title: "(DEMO)" ("all page titles
-   *  should have (DEMO) at the end of the name of the site to communicate its a demo"). Leave out for none. The header
+  /** Words after the product in every browser tab and link preview title: "(DEMO)". Leave out for none. The header
    *  keeps the bare product. */
   titleTag?: string;
   /** The site's description for search and link previews. */

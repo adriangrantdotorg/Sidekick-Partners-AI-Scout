@@ -92,8 +92,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         off={!!why}
       />
       {acq?.invested && <BuyerInvested company={c.name} buyer={acq.invested} />}
-      {/* a startup the team added: each fact with the source that states it ("find revenue
-          estimates (and any other key details you can where relevant)") */}
+      {/* a startup the team added: each fact with the source that states it */}
       {checked && checked.facts.length > 0 && (
         <section className="x-rounds x-keyfacts" aria-label="Key Facts">
           <CopyMd />

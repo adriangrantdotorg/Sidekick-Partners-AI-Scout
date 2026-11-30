@@ -1,8 +1,7 @@
 // npm run pipeline:all [-- job[:rounds] ... --rounds=N --skip-fresh=<minutes>]: runs every job locally, in order, until
 // each one is done (up to N 270 s rounds each, 3 by default; `backfill:40` gives one job its own limit). The launch's
 // Fill the Site step runs it, and the progress page lists each job: ✓ with its time, → with its own count ("45 of
-// 144") read from its job_runs row every 15 s, · with its usual time (the page showed "(5 of 9)" in
-// a note and "~1 min" for half an hour). --skip-fresh skips a job that finished ok within that many minutes, so a
+// 144") read from its job_runs row every 15 s, · with its usual time. --skip-fresh skips a job that finished ok within that many minutes, so a
 // resumed launch picks up where it stopped (only runs that ended before this one began: score runs twice in a fill).
 import { config } from "dotenv";
 config({ path: process.env.SCOUT_ENV_FILE || ".env.local", quiet: true }); // live-runs.sh: the keys may sit in the main folder (scripts/keys.sh)

@@ -1,5 +1,4 @@
-// Brand Sky: the Must See masthead for a startup with no product picture (user picked it 10-30-26, then asked that it
-// always work). One layout: a backdrop, the startup's mark in the open sky on the right, a dark fade on the left. Each
+// Brand Sky: the Must See masthead for a startup with no product picture. One layout: a backdrop, the startup's mark in the open sky on the right, a dark fade on the left. Each
 // part takes the first thing that exists, and the last step needs nothing from the startup:
 //   backdrop: the homepage's hero art → a sky painted in the startup's colors → a sky in its thesis area's colors
 //   mark:     the logo from the site header → its app or touch icon next to the name → a letter tile and the name

@@ -72,8 +72,7 @@ html[data-motion="off"] body::before, html[data-motion="off"] body::after { anim
 .ticker .lbl::after { content:""; position:absolute; top:0; bottom:0; left:100%; width:30px; background:linear-gradient(90deg, var(--ticker), transparent); pointer-events:none; }
 .ticker .lbl i { width:10px; height:10px; opacity:1; background:var(--mint); box-shadow:0 0 0 1.5px #0d2c24, 0 0 6px 1px rgba(48,225,174,.55); animation:sk-live 3s ease-in-out infinite; }
 @keyframes sk-live { 0%, 100% { box-shadow:0 0 0 1.5px #0d2c24, 0 0 4px 1px rgba(48,225,174,.45); } 50% { box-shadow:0 0 0 1.5px #0d2c24, 0 0 16px 6px rgba(48,225,174,.95); } }
-/* motion follows Scout's own switch, never the Mac's Reduce Motion (Courtside's rule, 10-14-26; user's Mac has Reduce
-   Motion on, and 11-03-26's "they are not glowing" came from a rule here that obeyed it). With Settings › Appearance ›
+/* motion follows Scout's own switch, never the Mac's Reduce Motion. With Settings › Appearance ›
    Motion off, the dot holds a steady full glow, so Live still reads as live. */
 html[data-motion="off"] .ticker .lbl i { animation:none; box-shadow:0 0 0 1.5px #0d2c24, 0 0 12px 4px rgba(48,225,174,.85); }
 html[data-motion="off"] .ticker .lbl i { animation:none; }
@@ -299,8 +298,7 @@ main > .empty, .today > .empty { margin:8px 40px 28px; border-style:dashed; font
    tags and sources, Settings' toggles, Filings' table head, Backtest's steps, Today's counts and filter values; the browser test "small labels are never in
    the heading font" checks every page) */
 .tag, .src2, .lock-chip, .kicker, .seg2 button, table.t th, .steps b, .h .note-h, .scard h3 .note-h { font-family:var(--font-body) !important; font-size:14px !important; font-weight:600; }
-/* Trends' sparklines glow mint, like the Live dot ("mint glow", picked on
-   design/pages/review-trends-glow.html); Engine's glow, made for a dark page, was a faint dark shadow on cream */
+/* Trends' sparklines glow mint, like the Live dot; Engine's glow, made for a dark page, was a faint dark shadow on cream */
 .spark polyline { filter:drop-shadow(0 0 5px rgba(48,225,174,.95)) drop-shadow(0 0 1px rgba(48,225,174,.8)); }
 /* a fund's name in the deals table and on its tile (found 11-03-26 once Co-Investors had rows: Cormorant at 14px) */
 table.t td .fund, .brands b { font:700 15px/1.3 var(--font-body) !important; letter-spacing:0 !important; text-transform:none; }
@@ -367,8 +365,7 @@ html[data-theme="dark"] .x-sec, html[data-theme="dark"] .x-deal, html[data-theme
 }
 /* no box-shadow here: Light joins a page's title, description and filters into one card by turning their own frames
    off (brand/theme.css), and a frame set here put one back on every part (11-03-26: "broken designs - too many boxes") */
-/* the search boxes white, with dark words, so they stand out on dark cards ("make the highlight area
-   in the screenshot white so it's easier to see") */
+/* the search boxes white, with dark words, so they stand out on dark cards */
 html[data-theme="dark"] :is(.fsearch, .filters .fsearch, .pgh .fsearch, .tabadd .fsearch) { background:#ffffff; border-color:#ffffff; }
 html[data-theme="dark"] .fsearch input { color:#1d2622; }
 html[data-theme="dark"] .fsearch input::placeholder { color:#5d6670; }

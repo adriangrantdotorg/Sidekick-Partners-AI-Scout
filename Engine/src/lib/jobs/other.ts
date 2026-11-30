@@ -205,8 +205,7 @@ export async function weeklyJob(ctx: Ctx) {
   }
   ctx.tick();
   // every portfolio company the backtest hasn't dated yet, with the time left (the Proof Finder, Plan step 13b), once
-  // user has started the first full run himself ("I want to be able to trigger that at my own
-  // convenience"); until then a deploy never starts it
+  // user has started the first full run himself; until then a deploy never starts it
   if (await getSetting<string | null>(BACKTESTED, null)) await portfolioBacktest(ctx);
 }
 

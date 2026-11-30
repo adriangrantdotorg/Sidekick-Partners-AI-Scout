@@ -119,8 +119,7 @@ type Phase =
   | { k: "result"; r: DeckResult; fit: Fit | null; match: { id: number; name: string } | null }
   | { k: "error"; msg: string; file?: File };
 
-// a red flag is a warning: where this deck stands on it, worst first ("redesigned to communicate these
-// are red flags and thus warnings")
+// a red flag is a warning: where this deck stands on it, worst first
 const SEEN: Record<string, string> = { found: "Found in This Deck", missing: "Not Addressed in the Deck", clear: "Cleared by the Deck" };
 const SEEN_ORDER: Record<string, number> = { found: 0, missing: 1, clear: 2 };
 const WarnIco = () => (

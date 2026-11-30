@@ -215,8 +215,7 @@ export async function stageAppStore(ctx: Ctx) {
 }
 
 /** The funding words every topic's news search asks Google for: the round names, and a second search for stories
- *  that only say "raises", "raised", "funding" or "investment" next to "startup" (many stories never
- *  name the round). Two searches, not one: Google returns at most 100 stories, and one broad search crowded out
+ *  that only say "raises", "raised", "funding" or "investment" next to "startup". Two searches, not one: Google returns at most 100 stories, and one broad search crowded out
  *  Topdog in the test (17 startups a month became 26 with both, none lost). */
 /** A name search for one company's funding story (Funds Raised, the Library backfill, Second Look). */
 export const FUNDING_Q = (name: string) => `"${name}" (raises OR raised OR funding OR seed OR "pre-seed" OR "Series A" OR investment)`;

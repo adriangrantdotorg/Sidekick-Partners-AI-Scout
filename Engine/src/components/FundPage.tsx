@@ -48,8 +48,7 @@ export async function FundPage({ kind }: { kind: "neighborhood" | "synergistic" 
       ) : (
       <>
       <div className="list" id="fund-feed">
-        {/* two sections, each named for what it holds ("what is the difference between these two
-            sections?"): the deals these funds just did, then the funds themselves */}
+        {/* two sections, each named for what it holds: the deals these funds just did, then the funds themselves */}
         <div className="h">
           <h2>Their Latest Deals</h2>
           <span className="x-count">(What These Funds Just Backed, Newest First)</span>

@@ -21,8 +21,7 @@ import type { CompanyCard } from "@/lib/queries";
 // Details replaced Seen; Seen stays for the masthead's New Today link, shown only while set.
 export type Filters = { q: string; area: string; bucket: string; signal: string; score: string; seen: string; rating: string; play: string; details: string };
 const EMPTY: Filters = { q: "", area: "", bucket: "", signal: "", score: "", seen: "", rating: "", play: "", details: "" };
-/** Each filter's name in the address. Filters, the page and the view live in the address (Back from
- *  a startup on page 3 opened page 1), so Back, a reload and a shared link all land on the same list. */
+/** Each filter's name in the address. Filters, the page and the view live in the address, so Back, a reload and a shared link all land on the same list. */
 const URL_KEYS: [keyof Filters, string][] = [["q", "q"], ["bucket", "funds"], ["area", "area"], ["score", "min"], ["signal", "signal"], ["seen", "seen"], ["play", "play"], ["details", "details"], ["rating", "rating"]];
 type ParamsLike = { get(k: string): string | null };
 export function filtersFrom(p: ParamsLike): Filters {

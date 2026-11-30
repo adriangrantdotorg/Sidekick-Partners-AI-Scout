@@ -18,8 +18,7 @@ export const LENS: DeckCheck[] = [
   { key: "bottomLine", label: "Bottom Line", asks: "One sentence: take the meeting, or pass" },
 ];
 
-/** The Status Table's four words, each defined above the table where it is used ("whats the
- *  difference between 'partly' and 'a claim'"; never a "!" mark). The AI is given the same definitions. */
+/** The Status Table's four words, each defined above the table where it is used. The AI is given the same definitions. */
 export const DECK_STATUS: Record<DeckStatus, { word: string; means: string }> = {
   shown: { word: "Shown", means: "The deck backs it with facts." },
   partial: { word: "Partly Shown", means: "Some of the facts are there, not all." },

@@ -88,8 +88,7 @@ const sidekick: FirmProfile = {
     { name: "Eric Hardy", role: "Director of Finance, Sidekick Partners" },
     { name: "Hayden Kim", role: "Investment Associate, Sidekick Partners" },
   ],
-  // the standard names (src/firm/defaults.ts), except the peer funds: Synergistic Funds ("this should
-  // not be named Consumer Funds. It should be called Synergistic Funds"): its 29 funds back all five industries, not
+  // the standard names (src/firm/defaults.ts), except the peer funds: Synergistic Funds: its 29 funds back all five industries, not
   // only consumer ones (funds.ts)
   names: {
     peerFunds: "Synergistic Funds",
@@ -127,8 +126,7 @@ const sidekick: FirmProfile = {
     logo: { word: "AI SCOUT" },
     // Trends in two columns with labeled buttons
     trends: "columns",
-    // Trepo's teal wordmark is drawn white on its picture ("Change this logo to white so it looks
-    // better", then "a one-time thing for that specific logo")
+    // Trepo's teal wordmark is drawn white on its picture
     whiteLogos: ["https://hellotrepo.com/media/wordmark.png"],
     themeColor: "#0d2c24",
     // two looks since 11-03-26: the signed-off cream cards are Light (drawn before the viewer's device setting is read),
@@ -147,11 +145,9 @@ const sidekick: FirmProfile = {
   // three v1 features, Start Here and Copy as Markdown are on (Plan step 10). The Deck Screen is off and marked
   // incomplete,
   // and with it the deck benchmarks. Settings has no Phase II or Change Log.
-  // no Slack ("if You're saying I need to create a Slack application that the users can then access,
-  // then I want you to remove all mentions of Slack throughout the app"): `slack` off
+  // no Slack: `slack` off
   features: { firmPosts: false, creatorFeeds: false, culture: false, sponsorRadar: false, rollUpTag: true, unitEconomics: false, likelyAcquirers: true, deckScreen: false, deckBenchmarks: false, startHere: true, copyMarkdown: true, changeLog: false, phaseTwoSettings: false, slack: false },
-  // Every moving part Engine draws, seen in Sidekick's look (Engine/src/firm/effects.ts; "How do we
-  // avoid this in the future, especially as we build for other firms?"). `seen` is the design page he saw it move on.
+  // Every moving part Engine draws, seen in Sidekick's look. `seen` is the design page he saw it move on.
   effects: {
     liveDot: { look: "own", seen: "R8-A-today.html" }, // round 8's A: a mint dot breathing on the brass tab
     ticker: { look: "engine", seen: "R8-A-today.html" },

@@ -1,5 +1,4 @@
-// The Backtest page (round 1's C, user 11-04-26; the proof from Plan step 13b; then his live review, 11-04-26: the
-// firm's proven deals first, Backtest Any Startup below them, no "Waiting for a Report", no sub line): each deal Scout would have found first is a tile with one sentence whose links prove it (the signal, then the
+// The Backtest page: each deal Scout would have found first is a tile with one sentence whose links prove it (the signal, then the
 // announcement, whose tooltip quotes the page that puts the firm in the round); no rejected signals, no "no earlier
 // signal" list, no votes; the deals no page dates yet are not named. The sample rows are in
 // fixture.ts (Fieldnote, Tidewell, Brightcap).

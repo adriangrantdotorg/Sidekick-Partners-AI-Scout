@@ -1,6 +1,5 @@
 // Sidekick's Deck Screen (VC Scout Plan section 5): the screen from Sidekick Thesis (Enhanced) section 5, in the order
-// it is read, each with what it asks in plain words ("communicate what is actually happening here
-// and why it is of value"); the red flags per industry from the checked research; the one sample deck kept for the demo.
+// it is read, each with what it asks in plain words; the red flags per industry from the checked research; the one sample deck kept for the demo.
 import type { FirmDeck } from "../Engine/src/firm/types";
 
 export const deck: FirmDeck = {

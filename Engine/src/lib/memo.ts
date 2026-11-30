@@ -19,8 +19,7 @@ export async function memoOutline(id: number): Promise<{ name: string; markdown:
   const src = sigs.map((s) => `- ${s.title} (${s.source}${s.date ? `, ${fmtDate(s.date)}` : ""}): ${s.url}`).join("\n");
   const founders = filing?.related?.length ? filing.related.join(", ") + ` (named in the Form D: ${filing.url})` : "[TBD: founders and their track record]";
   const portfolio = c.portfolioCheck ? `; portfolio check: ${c.portfolioCheck.kind === "competes" ? "competes with" : "adjacent to"} ${c.portfolioCheck.with} (${cleanCopy(c.portfolioCheck.reason)})` : "";
-  // what the public record already answers, so the outline needs no deck (the download "appears that
-  // this is also optimized for the deck to be screened"): who backed it, its signals, and the likely buyers
+  // what the public record already answers, so the outline needs no deck: who backed it, its signals, and the likely buyers
   const backing = sigs.map((s) => ({ who: investorsOf(s.title), url: s.url })).find((x) => x.who);
   const investors = backing ? `${backing.who} (${backing.url})` : null;
   const outlets = new Set(sigs.map((s) => s.source)).size;

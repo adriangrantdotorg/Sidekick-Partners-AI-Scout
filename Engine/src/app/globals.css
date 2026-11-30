@@ -751,8 +751,7 @@ table.t tr[hidden] { display:none; }
 [id] { scroll-margin-top:84px; }
 article:target, tr:target, .tile:target, .card2:target, .rowcard:target { box-shadow:inset 3px 0 0 var(--red); }
 /* The item a link landed on, marked by Shell's Landing after an in-app click too (an in-app click never sets :target),
-   wears a tint of the call-to-action color and the edge until the next landing ("with the item
-   highlighted somehow to let the user know that this is the item being referenced"). A table row's tint sits on its cells. */
+   wears a tint of the call-to-action color and the edge until the next landing. A table row's tint sits on its cells. */
 [data-landed]:is(article, .tile, .card2, .rowcard, .te, li) { box-shadow:inset 3px 0 0 var(--red); background-color:color-mix(in srgb, var(--red) 12%, transparent); }
 tr[data-landed] > td { background-color:color-mix(in srgb, var(--red) 12%, transparent); }
 tr[data-landed] > td:first-child { box-shadow:inset 3px 0 0 var(--red); }

@@ -14,8 +14,7 @@ export async function readJSON<T = unknown>(url: string, body: unknown): Promise
 
 /** Every save goes through sendJSON, and a save that worked says so: the Shell then drops the browser's own copies of
  *  the pages (router.refresh), so the next page shows the change. The server's copy was already refreshed by the
- *  route's revalidatePath; the browser's was not (11-03-26: user tracked a company and Tracking showed it only after
- *  a reload). tests/unit/rules.test.ts fails on a save made with a bare fetch. */
+ *  route's revalidatePath; the browser's was not. tests/unit/rules.test.ts fails on a save made with a bare fetch. */
 export const CHANGED = "scout:changed";
 export function changed() {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(CHANGED));
@@ -56,8 +55,7 @@ export function download(name: string, text: string, type = "text/plain") {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/** A list's filters and page written into the address (Back from a startup on the Pipeline's page 3
- *  opened page 1). Each key is set, or removed when empty; other keys and the #hash stay. It REPLACES the address, so a
+/** A list's filters and page written into the address. Each key is set, or removed when empty; other keys and the #hash stay. It REPLACES the address, so a
  *  filter change is never a step Back has to undo, and Next.js's useSearchParams sees it. */
 export function setAddress(keys: Record<string, string>): void {
   const u = new URLSearchParams(window.location.search);

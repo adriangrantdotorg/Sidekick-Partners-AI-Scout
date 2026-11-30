@@ -39,8 +39,7 @@ const checks: Check[] = [
   },
 ];
 
-// A real Deck Screen read through its real schema, whenever a firm has the Deck Screen on ("ensure
-// that we do this when it comes to this step"): the browser tests only ever see a stand-in answer. A made-up three-page
+// A real Deck Screen read through its real schema, whenever a firm has the Deck Screen on: the browser tests only ever see a stand-in answer. A made-up three-page
 // deck; the read must come back as the Status Table, every check with one of the four words.
 if (on("deckScreen") && firm.deck) {
   checks.push({

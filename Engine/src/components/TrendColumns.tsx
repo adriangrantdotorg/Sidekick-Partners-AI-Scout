@@ -1,5 +1,4 @@
-// A trend in two columns (a firm's brand.trends = "columns"; Sidekick, round 1's B, then round 2's A,
-// "use this version"; design/pages/TL-A-trends.html). Left: the industry, the trend's name, one sentence and two labeled
+// A trend in two columns. Left: the industry, the trend's name, one sentence and two labeled
 // buttons; right: the change in mentions, how many stories from how many outlets, the sparkline, the outlets and Track.
 // Dropped from the old card: the outlets named again in the sentence, the "News" chips, the Real-time chip and votes.
 import { Rich } from "./Rich";

@@ -32,8 +32,7 @@ export function inFunds(bucket: number, v: string): boolean {
 export const standInWhat = (area: string) => `A new ${area || "consumer"} company`;
 const STAND_IN = /^A new [\w-]+ company\b/;
 /** Details = the line the startup's row shows says what it does: not the stand-in "A new Gaming company, inside the
- *  thesis; raised $500K" (a website alone is no details; Arcustin Games had one and showed only that
- *  line), and at least three words of its own before ", inside the thesis" or the raise (a scraped page title
+ *  thesis; raised $500K", and at least three words of its own before ", inside the thesis" or the raise (a scraped page title
  *  "Homepage", or the name again, "Nineteen Films", says nothing). Pass the exact line the row shows. */
 export function hasDetails(line: string): boolean {
   const t = line.trim();

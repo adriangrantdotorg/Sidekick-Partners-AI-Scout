@@ -1,5 +1,4 @@
-// The Pipeline's address holds its filters, page and view (Back from a startup on page 3 opened
-// page 1), the Details menu hides startups Scout knows nothing about, and Funds Raised offers Under $5M.
+// The Pipeline's address holds its filters, page and view, the Details menu hides startups Scout knows nothing about, and Funds Raised offers Under $5M.
 import { describe, expect, it } from "vitest";
 import { filtersFrom, pageFrom, pipelineQuery, matches } from "@/components/Pipeline";
 import { FUNDS_OPTS, UNDER_5M, bucketOf, fundsLabel, hasDetails, inFunds, standInWhat } from "@/lib/v2";

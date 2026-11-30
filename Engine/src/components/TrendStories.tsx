@@ -7,8 +7,7 @@ import { Search, List } from "lucide-react";
 type Story = { title: string; url: string; outlet: string; icon: string };
 
 /** The two labeled buttons under a trend's story, and the stories they open in a row of their own under them, so no
- *  button moves when they open (user, 11-04-26, on round 2's A: "Clicking the 'See the three stories' button causes
- *  the button to jump lines. That should not be the case."). */
+ *  button moves when they open. */
 export function TrendStories({ href, stories }: { href: string; stories: Story[] }) {
   const [open, setOpen] = useState(false);
   const n = stories.length;

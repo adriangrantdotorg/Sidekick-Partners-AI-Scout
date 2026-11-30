@@ -1,6 +1,5 @@
 // Every moving part Engine draws, as this firm's look answers it (src/firm/effects.ts). launch.sh runs it before
-// anything else: a part nobody has shown user moving in the firm's look stops the launch (user, 11-02-26, after
-// Sidekick's brass Live tab hid Engine's white glow: "How do we avoid this in the future?").
+// anything else: a part nobody has shown user moving in the firm's look stops the launch.
 // npx tsx scripts/effects.ts          prints each part and its answer; exits 1 while any is unseen
 import { EFFECTS, type EffectKey } from "../src/firm/effects";
 import { firm, possessive } from "../src/firm";

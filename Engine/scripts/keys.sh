@@ -1,7 +1,6 @@
 # Sourced by live-runs.sh and update.sh, in Engine/. The live site's keys (.env.local: its database address) and its
 # Vercel link (.vercel/project.json) are gitignored, so a push or a merge never carries them: they live in the main
-# VC Scout folder (copied there 11-04-26; user: "do this", so a run or a deploy works from any VC Scout folder, a
-# brand-new worktree included), and in any folder that ran a launch or a deploy.
+# VC Scout folder, and in any folder that ran a launch or a deploy.
 # MAIN: the main checkout's Engine/ (git's shared folder sits in the main checkout, for every worktree).
 MAIN="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)")/Engine"
 

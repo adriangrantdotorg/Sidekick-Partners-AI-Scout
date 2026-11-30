@@ -1,6 +1,5 @@
 // Every moving part Engine draws: one entry per @keyframes in its CSS (globals.css, v2.css, progress.css). A firm's
-// look answers each one in its profile's `effects` (user, 11-02-26, after Sidekick's brass tab hid Engine's white
-// Live glow: "How do we avoid this in the future, especially as we build for other firms?").
+// look answers each one in its profile's `effects`.
 //
 //   engine  Engine's own, unchanged; `seen` names the design page where user saw it moving in the firm's look
 //   own     the firm's theme draws its own in its place; `seen` names the page where he picked it

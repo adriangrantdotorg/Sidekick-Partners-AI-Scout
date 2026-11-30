@@ -266,8 +266,7 @@ export async function companyById(id: number) {
       : Promise.resolve([]),
     db().select().from(S.portfolio).orderBy(asc(S.portfolio.name)),
   ]);
-  // a startup the team added names the portfolio company it resembles: that one comes first (Tip Top,
-  // "similar to their investment in Slrrrp")
+  // a startup the team added names the portfolio company it resembles: that one comes first
   const like = pickFor(c)?.details?.like;
   const nearby = near
     .filter((p) => p.name === like || (c.thesisArea ? sectorArea(p.sector, p.description) === c.thesisArea : false))
@@ -548,8 +547,7 @@ export async function fundFeed(kind: "neighborhood" | "synergistic", limit = 60)
   const cmap = new Map(cos.map((c) => [c.name.toLowerCase(), c]));
   // broad funds only show deals inside the thesis; duplicate headlines collapse per company into ONE row, shown under
   // the fund the story names (a proven row beats a possible one), and the row answers to every collapsed deal's
-  // address, so a link to any of them lands on it (the ticker's Silas Capital deal opened the page
-  // at the top: the row shown was Imaginary Ventures', a possible match for the same startup)
+  // address, so a link to any of them lands on it
   const groups = new Map<string, typeof items>();
   for (const it of items) {
     const f = fmap.get(it.fundId)!;

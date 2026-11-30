@@ -69,8 +69,7 @@ export function CompanyNotes({ companyId, name, initial }: { companyId: number; 
 }
 
 // The memo panel: Draft the Memo, and the draft it writes. No outline is handed out on its own, no download and no copy
-// for another AI ("remove the download the Markdown file btn, as it contains elements that are
-// incomplete, which is of no value to a prospective investor"). With AI off the panel says so, and nothing else.
+// for another AI. With AI off the panel says so, and nothing else.
 export function MemoPanel({ id, name, ai }: { id: number; name: string; ai: boolean }) {
   const ui = useUI();
   const [draft, setDraft] = useState<string | null>(null);

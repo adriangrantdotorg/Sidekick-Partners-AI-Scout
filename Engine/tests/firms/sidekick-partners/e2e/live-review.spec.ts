@@ -58,8 +58,7 @@ test("the Phase II dialog: the footnote on its own line, Cancel and Talk to user
   }
 });
 
-// no Slack for Sidekick ("if You're saying I need to create a Slack application that the users can then
-// access, then I want you to remove all mentions of Slack throughout the app"): switch `slack` off
+// no Slack for Sidekick: switch `slack` off
 test("no Slack anywhere: no page says it, Settings has no Slack section, and its addresses are closed", async ({ page, request }) => {
   for (const p of ["/", "/tracking", "/brief", "/backtest", "/about", "/settings", "/settings?s=alerts"]) {
     await ready(page, p);

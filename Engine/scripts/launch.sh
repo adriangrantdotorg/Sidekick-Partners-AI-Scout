@@ -167,8 +167,7 @@ if [ "$FROM" -le 3 ]; then
   VR build --prod > "$LOG/build.log" 2>&1 || fail "the production build failed (see .logs/build.log)" "fix the error the log names, then npm run launch -- --from 3"
   step 3 "Build and Tests" --note "unit tests"
   npx vitest run > "$LOG/unit.log" 2>&1 || fail "a unit test failed (see .logs/unit.log)" "fix the test the log names, then npm run launch -- --from 3"
-  # a real read by every AI feature that is on, through its real schema (the browser tests only see
-  # stand-in answers; "ensure that we do this when it comes to this step")
+  # a real read by every AI feature that is on, through its real schema
   if [ "${LAUNCH_SKIP_AI:-}" = "1" ]; then
     step 3 "Build and Tests" --note "real AI reads skipped on request (LAUNCH_SKIP_AI=1)"
   else

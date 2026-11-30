@@ -696,8 +696,7 @@ export function Hero({ c }: { c: CompanyCard }) {
       <div className="x-tm">
         {usesSky(c.media) ? <BrandSky c={c} /> : <MediaView c={c} sky />}
         <div className="x-scrim" />
-        {/* the whole picture opens the company ("Background image and the name of the company should
-            all be clickable and lead to the details page"); the buttons and links on it stay their own */}
+        {/* the whole picture opens the company; the buttons and links on it stay their own */}
         <Link className="x-tmlink" href={`/company/${c.id}`} data-act="open" aria-label={`Open ${c.name} in Scout`} title={`Open ${c.name} in Scout`} tabIndex={-1} />
         <div className="x-tl">
           <FitRing fit={c.score} name={c.name} size="lg" />
@@ -1103,8 +1102,7 @@ const CheckIco = () => (
   </svg>
 );
 
-/** The Deal Sheet as a cover (a firm's brand.dealSheet = "cover"; Sidekick, user 11-02-26 picking round 6's B: "use
- *  this version"). The picture spans the card with the name, what it does and the tags on it; below, the facts with
+/** The Deal Sheet as a cover. The picture spans the card with the name, what it does and the tags on it; below, the facts with
  *  their labels and the actions, then the fit and the money. Tags are chips; dates and backers are labeled facts. */
 function CoverSheet({ c, why, fit, gone, acts, investors }: { c: CompanyCard; why: string; fit: ReactNode; gone: ReactNode; acts: ReactNode; investors: { text: string; url: string | null } | null }) {
   const b = on("likelyAcquirers") ? investedBuyer(fundingWords(c)) : null;

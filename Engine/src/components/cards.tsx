@@ -98,8 +98,7 @@ export function Vote({ k, initial = 0, row, upTitle = `This fits ${firm.short}`,
     store.counts[k] = r.data!.count;
     emit();
   }
-  // down on the left, up on the right, in every vote on the site ("Flip these buttons throughout the
-  // site so that upvoting is on the right and downvoting is on the left"); a stacked vote keeps up on top (globals.css)
+  // down on the left, up on the right, in every vote on the site; a stacked vote keeps up on top (globals.css)
   if (v2)
     return (
       <span className="x-votes" data-vote={k}>
